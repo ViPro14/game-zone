@@ -20,16 +20,20 @@ h2{font-size:22px;margin:28px 0 15px}.filters{display:flex;gap:9px;flex-wrap:wra
 </style>
 </head>
 <body>
-<header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"></div></header>
+<header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"><div class="top-actions"><div id="google_translate_element" aria-label="Escolher idioma"></div></div></div></header>
 <main>
 <section class="hero"><h1>Seu próximo jogo começa aqui.</h1><p>Escolha um jogo, divirta-se e descubra novos desafios!</p></section>
 <h2>Explorar jogos</h2>
-<nav class="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Ação">Ação</button><button class="filter" data-cat="Clássicos">Clássicos</button><button class="filter" data-cat="Raciocínio">Raciocínio</button></nav>
+<nav class="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Ação">Ação</button><button class="filter" data-cat="Clássicos">Clássicos</button><button class="filter" data-cat="Raciocínio">Raciocínio</button><button class="filter" data-cat="Corrida">Corrida</button><button class="filter" data-cat="Esportes">Esportes</button></nav>
 <section class="grid" id="games">
 <article class="game" data-name="Clique no alvo" data-cat="Ação" data-game="target"><div class="thumb">🎯</div><div class="info"><strong>Clique no alvo</strong><small>Acerta o alvo antes que o tempo acabe.</small><br><span class="tag">Ação</span></div></article>
 <article class="game" data-name="Jogo da memória" data-cat="Raciocínio" data-game="memory"><div class="thumb">🧠</div><div class="info"><strong>Jogo da memória</strong><small>Encontre todos os pares.</small><br><span class="tag">Raciocínio</span></div></article>
 <article class="game" data-name="Pedra papel e tesoura" data-cat="Clássicos" data-game="rps"><div class="thumb">✊</div><div class="info"><strong>Pedra, papel e tesoura</strong><small>Desafie o computador.</small><br><span class="tag">Clássicos</span></div></article>
 <article class="game" data-name="Subway Surfers" data-cat="Ação" data-game="external"><div class="thumb">🚆</div><div class="info"><strong>Subway Surfers</strong><small>Jogue a versão disponível no Poki.</small><br><span class="tag">Ação · Externo</span></div></article>
+<article class="game" data-name="2048" data-cat="Raciocínio" data-game="external" data-url="https://poki.com/br/g/2048"><div class="thumb">🔢</div><div class="info"><strong>2048</strong><small>Junte os números e alcance 2048.</small><br><span class="tag">Raciocínio · Externo</span></div></article>
+<article class="game" data-name="Moto X3M" data-cat="Corrida" data-game="external" data-url="https://poki.com/br/g/moto-x3m"><div class="thumb">🏍️</div><div class="info"><strong>Moto X3M</strong><small>Supere pistas cheias de obstáculos.</small><br><span class="tag">Corrida · Externo</span></div></article>
+<article class="game" data-name="Temple Run 2" data-cat="Ação" data-game="external" data-url="https://poki.com/br/g/temple-run-2"><div class="thumb">🏃</div><div class="info"><strong>Temple Run 2</strong><small>Corra, desvie e escape dos perigos.</small><br><span class="tag">Ação · Externo</span></div></article>
+<article class="game" data-name="Penalty Shooters 2" data-cat="Esportes" data-game="external" data-url="https://www.crazygames.com/game/penalty-shooters-2"><div class="thumb">⚽</div><div class="info"><strong>Penalty Shooters 2</strong><small>Dispute partidas emocionantes de pênaltis.</small><br><span class="tag">Esportes · Externo</span></div></article>
 </section><div class="empty" id="empty">Nenhum jogo encontrado.</div>
 <div class="footer">GAME ZONE · Feito para quem gosta de jogar.</div>
 </main>
@@ -39,17 +43,17 @@ const games=[...document.querySelectorAll('.game')],search=document.getElementBy
 function filter(){let q=search.value.toLowerCase(),shown=0;games.forEach(g=>{let ok=g.dataset.name.toLowerCase().includes(q)&&(category==='Todos'||g.dataset.cat===category);g.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
 search.addEventListener('input',filter);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;filter()}));
 const modal=document.getElementById('modal'),area=document.getElementById('playarea'),title=document.getElementById('gameTitle');document.getElementById('close').onclick=()=>modal.classList.remove('show');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
-games.forEach(g=>g.addEventListener('click',()=>openGame(g.dataset.game,g.dataset.name)));
-function openGame(type,name){if(type==='external'){window.open('https://poki.com/br/g/subway-surfers','_blank','noopener');return}title.textContent=name;modal.classList.add('show');if(type==='target')targetGame();if(type==='memory')memoryGame();if(type==='rps')rpsGame()}
+games.forEach(g=>g.addEventListener('click',()=>openGame(g.dataset.game,g.dataset.name,g.dataset.url)));
+function openGame(type,name,url){if(type==='external'){window.open(url || 'https://poki.com/br/g/subway-surfers','_blank','noopener');return}title.textContent=name;modal.classList.add('show');if(type==='target')targetGame();if(type==='memory')memoryGame();if(type==='rps')rpsGame()}
 function targetGame(){let score=0,left=15,timer;area.innerHTML='<div><p>Clique no alvo o máximo que conseguir em 15 segundos!</p><div class="score" id="ts">Pontos: 0</div><div id="target" class="target">🎯</div><p id="time">Tempo: 15</p><button class="action" id="start">Começar</button></div>';document.getElementById('start').onclick=()=>{score=0;left=15;document.getElementById('ts').textContent='Pontos: 0';document.getElementById('target').onclick=()=>{score++;document.getElementById('ts').textContent='Pontos: '+score};timer=setInterval(()=>{left--;document.getElementById('time').textContent='Tempo: '+left;if(left<=0){clearInterval(timer);document.getElementById('target').onclick=null;document.getElementById('time').textContent='Fim! Pontuação: '+score}},1000)}}
 function memoryGame(){let vals=['🐶','🐱','🚀','🍕','⚽','🌈','🐶','🐱','🚀','🍕','⚽','🌈'].sort(()=>Math.random()-.5),first=null,lock=false,pairs=0;area.innerHTML='<div><p>Encontre os seis pares!</p><div class="cards">'+vals.map((v,i)=>'<button class="memory" data-i="'+i+'">❔</button>').join('')+'</div><p id="ms">Pares encontrados: 0/6</p></div>';area.querySelectorAll('.memory').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.i;if(lock||btn.textContent!=='❔')return;btn.textContent=vals[i];if(first===null){first=btn;return}if(vals[i]===vals[+first.dataset.i]){pairs++;first=null;document.getElementById('ms').textContent='Pares encontrados: '+pairs+'/6';if(pairs===6)document.getElementById('ms').textContent='🎉 Você encontrou todos os pares!'}else{lock=true;let prev=first;first=null;setTimeout(()=>{btn.textContent='❔';prev.textContent='❔';lock=false},750)}})}
 function rpsGame(){area.innerHTML='<div><p>Escolha sua jogada:</p><div><button class="action" data-v="Pedra">✊ Pedra</button><button class="action" data-v="Papel">✋ Papel</button><button class="action" data-v="Tesoura">✌️ Tesoura</button></div><p id="rs">Faça sua escolha!</p><p id="rscore">Vitórias: 0 · Derrotas: 0 · Empates: 0</p></div>';let w=0,l=0,d=0;area.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{let a=b.dataset.v,c=['Pedra','Papel','Tesoura'][Math.floor(Math.random()*3)],r=a===c?'Empate!':((a==='Pedra'&&c==='Tesoura')||(a==='Papel'&&c==='Pedra')||(a==='Tesoura'&&c==='Papel'))?'Você venceu!':'O computador venceu!';if(r==='Você venceu!')w++;else if(r==='O computador venceu!')l++;else d++;document.getElementById('rs').textContent='Você: '+a+' · Computador: '+c+' — '+r;document.getElementById('rscore').textContent='Vitórias: '+w+' · Derrotas: '+l+' · Empates: '+d})}
 </script>
 
 <style>
-#accountOpen{border:1px solid #ffffff30;background:linear-gradient(120deg,#7657ff,#3c8ddc);color:white;padding:11px 17px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+#accountOpen{border:1px solid #ffffff30;background:linear-gradient(120deg,#7657ff,#3c8ddc);color:white;padding:11px 17px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto}#google_translate_element{max-width:155px;color:#111}.goog-te-gadget{font-family:inherit!important;color:#ddd!important}.goog-te-gadget .goog-te-combo{max-width:155px;padding:9px;border-radius:9px;background:#1b2035;color:white;border:1px solid #ffffff30}.goog-te-banner-frame{display:none!important}body{top:0!important}.admin-label{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#5b3fa8;color:#eee2ff;font-size:12px;font-weight:800}.danger{background:#9f303f}.danger:hover{filter:brightness(1.15)}
 .account-box{max-width:460px}.account-field{width:100%;display:block;margin:9px 0 14px;padding:12px 13px;border-radius:10px;border:1px solid #ffffff25;background:#111629;color:white;font-size:15px;outline:none}.account-field:focus{border-color:var(--cyan)}.account-label{display:block;color:var(--muted);font-size:13px;margin-top:10px}.account-status{min-height:22px;color:var(--cyan);font-size:14px;margin-top:12px;line-height:1.4}.account-secondary{background:#ffffff18}.account-profile{background:var(--panel2);padding:16px;border-radius:13px;margin:12px 0}.account-profile strong{font-size:20px}
-@media(max-width:600px){#accountOpen{width:100%}.top{gap:12px}.search{max-width:none;order:3;flex-basis:100%}}
+@media(max-width:600px){.top-actions{width:100%;justify-content:space-between}.top{gap:12px}.search{max-width:none;order:3;flex-basis:100%}#accountOpen{width:auto}}
 </style>
 <button id="accountOpen" type="button">Entrar / Criar conta</button>
 <div class="modal" id="accountModal"><div class="box account-box">
@@ -76,7 +80,7 @@ function rpsGame(){area.innerHTML='<div><p>Escolha sua jogada:</p><div><button c
 </div>
 <div id="profilePanel" style="display:none">
 <div class="account-profile"><strong id="profileUsername"></strong><p id="profileEmail" style="color:var(--muted);margin-bottom:0"></p></div>
-<button class="action" id="accountLogout" type="button">Sair da conta</button>
+<div id="adminBadge" class="admin-label" style="display:none">ADMINISTRADOR</div><button class="action" id="accountLogout" type="button">Sair da conta</button><button class="action danger" id="deleteAccount" type="button">Excluir Conta</button>
 <p class="account-status" id="profileStatus" role="status"></p>
 </div>
 </div></div>
@@ -159,6 +163,7 @@ async function showUser(user) {
   document.getElementById('profileUsername').textContent = '@' + profile.username;
   document.getElementById('profileEmail').textContent = user.email || '';
   accountOpen.textContent = '@' + profile.username;
+  document.getElementById('adminBadge').style.display = user.app_metadata?.app_role === 'admin' ? 'inline-block' : 'none';
   profileStatus.textContent = 'Sua conta está conectada.';
 }
 
@@ -216,6 +221,21 @@ document.getElementById('saveProfileUsername').addEventListener('click', async (
   await showUser(activeUser);
 });
 
+document.getElementById('deleteAccount').addEventListener('click', async () => {
+  if (!activeUser) return;
+  const confirmed = window.confirm('Tem certeza de que deseja excluir permanentemente sua conta GAME ZONE? Essa ação não pode ser desfeita.');
+  if (!confirmed) return;
+  const typed = window.prompt('Para confirmar, digite EXCLUIR.');
+  if (typed !== 'EXCLUIR') { profileStatus.textContent = 'Exclusão cancelada.'; return; }
+  profileStatus.textContent = 'Excluindo sua conta...';
+  const { error } = await supabase.functions.invoke('delete-account', { method: 'POST' });
+  if (error) { profileStatus.textContent = 'Não foi possível excluir a conta. Tente novamente mais tarde.'; return; }
+  await supabase.auth.signOut({ scope: 'local' });
+  await showUser(null);
+  closeAccount();
+  showStatus('Sua conta foi excluída.');
+});
+
 document.getElementById('accountLogout').addEventListener('click', async () => {
   const { error } = await supabase.auth.signOut();
   if (error) {
@@ -232,5 +252,10 @@ supabase.auth.onAuthStateChange((_event, session) => {
 const { data: { session } } = await supabase.auth.getSession();
 await showUser(session?.user ?? null);
 </script>
-
+<script>
+window.googleTranslateElementInit = function() {
+  new google.translate.TranslateElement({pageLanguage: "pt", includedLanguages: "af,sq,am,ar,hy,az,eu,be,bn,bs,bg,my,ca,ceb,zh-CN,zh-TW,co,hr,cs,da,nl,en,eo,et,tl,fi,fr,fy,gl,ka,de,el,gu,ht,ha,haw,he,hi,hmn,hu,is,ig,id,ga,it,ja,jv,kn,kk,km,rw,ko,ku,ky,lo,la,lv,lt,lb,mk,mg,ms,ml,mt,mi,mr,mn,ne,no,ny,or,ps,fa,pl,pt,pa,ro,ru,sm,gd,sr,st,sn,sd,si,sk,sl,so,es,su,sw,sv,tg,ta,tt,te,th,tr,tk,uk,ur,ug,uz,vi,cy,xh,yi,yo,zu"}, "google_translate_element");
+};
+(function(){var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";s.async=true;document.head.appendChild(s);})();
+</script>
 </body></html>
