@@ -67,6 +67,13 @@ function rpsGame(){area.innerHTML='<div><p>Escolha sua jogada:</p><div><button c
 <button class="action account-secondary" id="accountSignup" type="button">Criar conta</button>
 <p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
 </div>
+<div id="profileSetup" style="display:none">
+<p style="color:var(--muted)">Escolha um nome de usuário disponível para terminar de configurar seu perfil.</p>
+<label class="account-label" for="profileUsernameInput">Nome de usuário</label>
+<input class="account-field" id="profileUsernameInput" type="text" maxlength="20" placeholder="3 a 20 caracteres">
+<button class="action" id="saveProfileUsername" type="button">Salvar perfil</button>
+<p class="account-status" id="profileSetupStatus" role="status"></p>
+</div>
 <div id="profilePanel" style="display:none">
 <div class="account-profile"><strong id="profileUsername"></strong><p id="profileEmail" style="color:var(--muted);margin-bottom:0"></p></div>
 <button class="action" id="accountLogout" type="button">Sair da conta</button>
@@ -84,7 +91,10 @@ const supabase = createClient(
 const accountModal = document.getElementById('accountModal');
 const authForms = document.getElementById('authForms');
 const profilePanel = document.getElementById('profilePanel');
+const profileSetup = document.getElementById('profileSetup');
+const profileSetupStatus = document.getElementById('profileSetupStatus');
 const accountStatus = document.getElementById('accountStatus');
+let activeUser = null;
 const profileStatus = document.getElementById('profileStatus');
 const accountOpen = document.getElementById('accountOpen');
 
@@ -99,8 +109,10 @@ document.getElementById('accountClose').addEventListener('click', closeAccount);
 accountModal.addEventListener('click', event => { if (event.target === accountModal) closeAccount(); });
 
 async function showUser(user) {
+  activeUser = user;
   if (!user) {
     authForms.style.display = 'block';
+    profileSetup.style.display = 'none';
     profilePanel.style.display = 'none';
     accountOpen.textContent = 'Entrar / Criar conta';
     return;
@@ -117,23 +129,32 @@ async function showUser(user) {
   }
 
   if (!profile) {
-    const savedUsername = user.user_metadata?.username;
+    const savedUsername = user.user_metadata?.username || '';
     if (savedUsername) {
       const { error: insertError } = await supabase.from('profiles')
         .insert({ id: user.id, username: savedUsername });
-      if (insertError && insertError.code !== '23505') {
-        showStatus('Conta criada, mas não foi possível salvar o perfil: ' + insertError.message, true);
+      if (!insertError) return showUser(user);
+      if (insertError.code !== '23505') {
+        authForms.style.display = 'none';
+        profilePanel.style.display = 'none';
+        profileSetup.style.display = 'block';
+        profileSetupStatus.textContent = 'Não foi possível salvar o perfil. Tente novamente.';
         return;
       }
-      return showUser(user);
     }
-    authForms.style.display = 'block';
+    authForms.style.display = 'none';
     profilePanel.style.display = 'none';
-    showStatus('Entre novamente para carregar seu perfil.', true);
+    profileSetup.style.display = 'block';
+    document.getElementById('profileUsernameInput').value = savedUsername;
+    profileSetupStatus.textContent = savedUsername
+      ? 'Esse nome já está em uso. Escolha outro.'
+      : 'Escolha um nome para seu perfil.';
+    accountOpen.textContent = 'Completar perfil';
     return;
   }
 
   authForms.style.display = 'none';
+  profileSetup.style.display = 'none';
   profilePanel.style.display = 'block';
   document.getElementById('profileUsername').textContent = '@' + profile.username;
   document.getElementById('profileEmail').textContent = user.email || '';
@@ -174,6 +195,25 @@ document.getElementById('accountLogin').addEventListener('click', async () => {
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return showStatus('Não foi possível entrar. Confira os dados e tente novamente.', true);
   await showUser(data.user);
+});
+
+
+document.getElementById('saveProfileUsername').addEventListener('click', async () => {
+  if (!activeUser) return;
+  const username = document.getElementById('profileUsernameInput').value.trim();
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+    profileSetupStatus.textContent = 'Use 3 a 20 caracteres: letras, números ou _.';
+    return;
+  }
+  profileSetupStatus.textContent = 'Salvando...';
+  const { error } = await supabase.from('profiles').insert({ id: activeUser.id, username });
+  if (error) {
+    profileSetupStatus.textContent = error.code === '23505'
+      ? 'Esse nome já está em uso. Escolha outro.'
+      : 'Não foi possível salvar. Tente novamente.';
+    return;
+  }
+  await showUser(activeUser);
 });
 
 document.getElementById('accountLogout').addEventListener('click', async () => {
