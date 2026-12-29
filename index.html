@@ -385,12 +385,15 @@ async function translateOne(text,target){
  const key=target+'|'+text;
  if(translationCache.has(key))return translationCache.get(key);
  try{const old=localStorage.getItem('gz-translation-v2-'+encodeURIComponent(key));if(old){translationCache.set(key,old);return old}}catch(e){}
- const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=pt&tl='+encodeURIComponent(target)+'&dt=t&q='+encodeURIComponent(text);
- const response=await fetch(url,{mode:'cors'});
- if(!response.ok)throw new Error('Tradução indisponível');
- const data=await response.json();
- const result=Array.isArray(data[0])?data[0].map(x=>x[0]||'').join(''):'';
- if(!result)throw new Error('Resposta vazia');
+ const endpoints=[
+  'https://translate.googleapis.com/translate_a/single?client=dict-chrome-ex&sl=pt&tl='+encodeURIComponent(target)+'&dt=t&q='+encodeURIComponent(text),
+  'https://translate.googleapis.com/translate_a/single?client=gtx&sl=pt&tl='+encodeURIComponent(target)+'&dt=t&q='+encodeURIComponent(text),
+  'https://translate.google.com/translate_a/single?client=gtx&sl=pt&tl='+encodeURIComponent(target)+'&dt=t&q='+encodeURIComponent(text)
+ ];
+ let result='';
+ for(const url of endpoints){try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);const response=await fetch(url,{mode:'cors',signal:controller.signal});clearTimeout(timer);if(!response.ok)continue;const data=await response.json();const candidate=Array.isArray(data[0])?data[0].map(x=>x[0]||'').join(''):'';if(candidate){result=candidate;break}}catch(e){}}
+ if(!result){try{const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=pt|'+encodeURIComponent(target);const response=await fetch(url);if(response.ok){const data=await response.json();result=data.responseData?.translatedText||''}}catch(e){}}
+ if(!result)throw new Error('Nenhum serviço de tradução respondeu');
  translationCache.set(key,result);
  try{localStorage.setItem('gz-translation-v2-'+encodeURIComponent(key),result)}catch(e){}
  return result;
