@@ -45,4 +45,152 @@ function targetGame(){let score=0,left=15,timer;area.innerHTML='<div><p>Clique n
 function memoryGame(){let vals=['🐶','🐱','🚀','🍕','⚽','🌈','🐶','🐱','🚀','🍕','⚽','🌈'].sort(()=>Math.random()-.5),first=null,lock=false,pairs=0;area.innerHTML='<div><p>Encontre os seis pares!</p><div class="cards">'+vals.map((v,i)=>'<button class="memory" data-i="'+i+'">❔</button>').join('')+'</div><p id="ms">Pares encontrados: 0/6</p></div>';area.querySelectorAll('.memory').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.i;if(lock||btn.textContent!=='❔')return;btn.textContent=vals[i];if(first===null){first=btn;return}if(vals[i]===vals[+first.dataset.i]){pairs++;first=null;document.getElementById('ms').textContent='Pares encontrados: '+pairs+'/6';if(pairs===6)document.getElementById('ms').textContent='🎉 Você encontrou todos os pares!'}else{lock=true;let prev=first;first=null;setTimeout(()=>{btn.textContent='❔';prev.textContent='❔';lock=false},750)}})}
 function rpsGame(){area.innerHTML='<div><p>Escolha sua jogada:</p><div><button class="action" data-v="Pedra">✊ Pedra</button><button class="action" data-v="Papel">✋ Papel</button><button class="action" data-v="Tesoura">✌️ Tesoura</button></div><p id="rs">Faça sua escolha!</p><p id="rscore">Vitórias: 0 · Derrotas: 0 · Empates: 0</p></div>';let w=0,l=0,d=0;area.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{let a=b.dataset.v,c=['Pedra','Papel','Tesoura'][Math.floor(Math.random()*3)],r=a===c?'Empate!':((a==='Pedra'&&c==='Tesoura')||(a==='Papel'&&c==='Pedra')||(a==='Tesoura'&&c==='Papel'))?'Você venceu!':'O computador venceu!';if(r==='Você venceu!')w++;else if(r==='O computador venceu!')l++;else d++;document.getElementById('rs').textContent='Você: '+a+' · Computador: '+c+' — '+r;document.getElementById('rscore').textContent='Vitórias: '+w+' · Derrotas: '+l+' · Empates: '+d})}
 </script>
+
+<style>
+#accountOpen{border:1px solid #ffffff30;background:linear-gradient(120deg,#7657ff,#3c8ddc);color:white;padding:11px 17px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.account-box{max-width:460px}.account-field{width:100%;display:block;margin:9px 0 14px;padding:12px 13px;border-radius:10px;border:1px solid #ffffff25;background:#111629;color:white;font-size:15px;outline:none}.account-field:focus{border-color:var(--cyan)}.account-label{display:block;color:var(--muted);font-size:13px;margin-top:10px}.account-status{min-height:22px;color:var(--cyan);font-size:14px;margin-top:12px;line-height:1.4}.account-secondary{background:#ffffff18}.account-profile{background:var(--panel2);padding:16px;border-radius:13px;margin:12px 0}.account-profile strong{font-size:20px}
+@media(max-width:600px){#accountOpen{width:100%}.top{gap:12px}.search{max-width:none;order:3;flex-basis:100%}}
+</style>
+<button id="accountOpen" type="button">Entrar / Criar conta</button>
+<div class="modal" id="accountModal"><div class="box account-box">
+<button class="close" id="accountClose" type="button">Fechar ✕</button>
+<h2 id="accountTitle">Sua conta GAME ZONE</h2>
+<div id="authForms">
+<p style="color:var(--muted);margin-top:0">Entre ou crie uma conta para usar seu perfil em diferentes dispositivos.</p>
+<label class="account-label" for="accountEmail">E-mail</label>
+<input class="account-field" id="accountEmail" type="email" autocomplete="email" placeholder="seu@email.com">
+<label class="account-label" for="accountUsername">Nome de usuário (para criar conta)</label>
+<input class="account-field" id="accountUsername" type="text" maxlength="20" autocomplete="username" placeholder="Ex.: Jogador123">
+<label class="account-label" for="accountPassword">Senha</label>
+<input class="account-field" id="accountPassword" type="password" autocomplete="current-password" placeholder="Sua senha">
+<button class="action" id="accountLogin" type="button">Entrar</button>
+<button class="action account-secondary" id="accountSignup" type="button">Criar conta</button>
+<p class="account-status" id="accountStatus" role="status" aria-live="polite"></p>
+</div>
+<div id="profilePanel" style="display:none">
+<div class="account-profile"><strong id="profileUsername"></strong><p id="profileEmail" style="color:var(--muted);margin-bottom:0"></p></div>
+<button class="action" id="accountLogout" type="button">Sair da conta</button>
+<p class="account-status" id="profileStatus" role="status"></p>
+</div>
+</div></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://phmlrbydvqdtmwscncla.supabase.co',
+  'sb_publishable_9K68vqYh2u_n7Rwf6vMCoQ_c5wtrz39'
+);
+
+const accountModal = document.getElementById('accountModal');
+const authForms = document.getElementById('authForms');
+const profilePanel = document.getElementById('profilePanel');
+const accountStatus = document.getElementById('accountStatus');
+const profileStatus = document.getElementById('profileStatus');
+const accountOpen = document.getElementById('accountOpen');
+
+function showStatus(message, isError = false) {
+  accountStatus.textContent = message;
+  accountStatus.style.color = isError ? '#ff9b9b' : 'var(--cyan)';
+}
+function openAccount() { accountModal.classList.add('show'); }
+function closeAccount() { accountModal.classList.remove('show'); }
+accountOpen.addEventListener('click', openAccount);
+document.getElementById('accountClose').addEventListener('click', closeAccount);
+accountModal.addEventListener('click', event => { if (event.target === accountModal) closeAccount(); });
+
+async function showUser(user) {
+  if (!user) {
+    authForms.style.display = 'block';
+    profilePanel.style.display = 'none';
+    accountOpen.textContent = 'Entrar / Criar conta';
+    return;
+  }
+
+  const { data: profile, error } = await supabase
+    .from('profiles').select('username').eq('id', user.id).maybeSingle();
+
+  if (error) {
+    authForms.style.display = 'block';
+    profilePanel.style.display = 'none';
+    showStatus('Não foi possível carregar o perfil. Tente novamente.', true);
+    return;
+  }
+
+  if (!profile) {
+    const savedUsername = user.user_metadata?.username;
+    if (savedUsername) {
+      const { error: insertError } = await supabase.from('profiles')
+        .insert({ id: user.id, username: savedUsername });
+      if (insertError && insertError.code !== '23505') {
+        showStatus('Conta criada, mas não foi possível salvar o perfil: ' + insertError.message, true);
+        return;
+      }
+      return showUser(user);
+    }
+    authForms.style.display = 'block';
+    profilePanel.style.display = 'none';
+    showStatus('Entre novamente para carregar seu perfil.', true);
+    return;
+  }
+
+  authForms.style.display = 'none';
+  profilePanel.style.display = 'block';
+  document.getElementById('profileUsername').textContent = '@' + profile.username;
+  document.getElementById('profileEmail').textContent = user.email || '';
+  accountOpen.textContent = '@' + profile.username;
+  profileStatus.textContent = 'Sua conta está conectada.';
+}
+
+document.getElementById('accountSignup').addEventListener('click', async () => {
+  const email = document.getElementById('accountEmail').value.trim();
+  const username = document.getElementById('accountUsername').value.trim();
+  const password = document.getElementById('accountPassword').value;
+  if (!email || !password || !username) return showStatus('Preencha e-mail, nome de usuário e senha.', true);
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) return showStatus('O nome deve ter 3 a 20 caracteres: letras, números ou _.', true);
+  if (password.length < 6) return showStatus('A senha precisa ter pelo menos 6 caracteres.', true);
+
+  showStatus('Criando sua conta...');
+  const { data, error } = await supabase.auth.signUp({
+    email, password,
+    options: {
+      data: { username },
+      emailRedirectTo: window.location.origin + window.location.pathname
+    }
+  });
+  if (error) return showStatus(error.message, true);
+  if (data.session && data.user) {
+    await showUser(data.user);
+    showStatus('Conta criada com sucesso!');
+  } else {
+    showStatus('Quase pronto! Confira seu e-mail e confirme o cadastro. Depois, volte aqui para entrar.');
+  }
+});
+
+document.getElementById('accountLogin').addEventListener('click', async () => {
+  const email = document.getElementById('accountEmail').value.trim();
+  const password = document.getElementById('accountPassword').value;
+  if (!email || !password) return showStatus('Digite seu e-mail e sua senha.', true);
+  showStatus('Entrando...');
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) return showStatus('Não foi possível entrar. Confira os dados e tente novamente.', true);
+  await showUser(data.user);
+});
+
+document.getElementById('accountLogout').addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    profileStatus.textContent = 'Não foi possível sair. Tente novamente.';
+    return;
+  }
+  await showUser(null);
+  showStatus('Você saiu da sua conta.');
+});
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  setTimeout(() => showUser(session?.user ?? null), 0);
+});
+const { data: { session } } = await supabase.auth.getSession();
+await showUser(session?.user ?? null);
+</script>
+
 </body></html>
