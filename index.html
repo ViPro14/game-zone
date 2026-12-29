@@ -20,7 +20,7 @@ h2{font-size:22px;margin:28px 0 15px}.filters{display:flex;gap:9px;flex-wrap:wra
 </style>
 </head>
 <body>
-<header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"><div class="top-actions"><div id="google_translate_element" aria-label="Escolher idioma"></div></div></div></header>
+<header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"><div class="top-actions"><div id="google_translate_element" aria-label="Escolher idioma"></div><button id="accountOpen" type="button">Entrar / Criar conta</button></div></div></header>
 <main>
 <section class="hero"><h1>Seu próximo jogo começa aqui.</h1><p>Escolha um jogo, divirta-se e descubra novos desafios!</p></section>
 <h2>Explorar jogos</h2>
@@ -55,7 +55,6 @@ function rpsGame(){area.innerHTML='<div><p>Escolha sua jogada:</p><div><button c
 .account-box{max-width:460px}.account-field{width:100%;display:block;margin:9px 0 14px;padding:12px 13px;border-radius:10px;border:1px solid #ffffff25;background:#111629;color:white;font-size:15px;outline:none}.account-field:focus{border-color:var(--cyan)}.account-label{display:block;color:var(--muted);font-size:13px;margin-top:10px}.account-status{min-height:22px;color:var(--cyan);font-size:14px;margin-top:12px;line-height:1.4}.account-secondary{background:#ffffff18}.account-profile{background:var(--panel2);padding:16px;border-radius:13px;margin:12px 0}.account-profile strong{font-size:20px}
 @media(max-width:600px){.top-actions{width:100%;justify-content:space-between}.top{gap:12px}.search{max-width:none;order:3;flex-basis:100%}#accountOpen{width:auto}}
 </style>
-<button id="accountOpen" type="button">Entrar / Criar conta</button>
 <div class="modal" id="accountModal"><div class="box account-box">
 <button class="close" id="accountClose" type="button">Fechar ✕</button>
 <h2 id="accountTitle">Sua conta GAME ZONE</h2>
