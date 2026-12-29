@@ -45,9 +45,13 @@ search.addEventListener('input',filter);document.querySelectorAll('.filter').for
 const modal=document.getElementById('modal'),area=document.getElementById('playarea'),title=document.getElementById('gameTitle');document.getElementById('close').onclick=()=>modal.classList.remove('show');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
 games.forEach(g=>g.addEventListener('click',()=>openGame(g.dataset.game,g.dataset.name,g.dataset.url)));
 function openGame(type,name,url){title.textContent=name;modal.classList.add('show');if(type==='external'){area.innerHTML='<div style="width:100%"><iframe title="Jogo externo" src="'+url+'" class="game-frame" allow="autoplay; fullscreen; gamepad" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><p class="frame-help">Se o site bloquear a reprodução incorporada, você ainda pode abrir o jogo no site original.</p><a class="action" href="'+url+'" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Abrir site original</a></div>';return}if(type==='memory')memoryGame()}
-function targetGame(){let score=0,left=15,timer;area.innerHTML='<div><p>Clique no alvo o máximo que conseguir em 15 segundos!</p><div class="score" id="ts">Pontos: 0</div><div id="target" class="target">🎯</div><p id="time">Tempo: 15</p><button class="action" id="start">Começar</button></div>';document.getElementById('start').onclick=()=>{score=0;left=15;document.getElementById('ts').textContent='Pontos: 0';document.getElementById('target').onclick=()=>{score++;document.getElementById('ts').textContent='Pontos: '+score};timer=setInterval(()=>{left--;document.getElementById('time').textContent='Tempo: '+left;if(left<=0){clearInterval(timer);document.getElementById('target').onclick=null;document.getElementById('time').textContent='Fim! Pontuação: '+score}},1000)}}
-function memoryGame(){let vals=['🐶','🐱','🚀','🍕','⚽','🌈','🐶','🐱','🚀','🍕','⚽','🌈'].sort(()=>Math.random()-.5),first=null,lock=false,pairs=0;area.innerHTML='<div><p>Encontre os seis pares!</p><div class="cards">'+vals.map((v,i)=>'<button class="memory" data-i="'+i+'">❔</button>').join('')+'</div><p id="ms">Pares encontrados: 0/6</p></div>';area.querySelectorAll('.memory').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.i;if(lock||btn.textContent!=='❔')return;btn.textContent=vals[i];if(first===null){first=btn;return}if(vals[i]===vals[+first.dataset.i]){pairs++;first=null;document.getElementById('ms').textContent='Pares encontrados: '+pairs+'/6';if(pairs===6)document.getElementById('ms').textContent='🎉 Você encontrou todos os pares!'}else{lock=true;let prev=first;first=null;setTimeout(()=>{btn.textContent='❔';prev.textContent='❔';lock=false},750)}})}
+function memoryGame(){let vals=['🐶','🐱','🚀','🍕','⚽','🌈','🐼','🍉','🐶','🐱','🚀','🍕','⚽','🌈','🐼','🍉'].sort(()=>Math.random()-.5),first=null,lock=false,pairs=0,moves=0,start=Date.now();area.innerHTML='<div style="width:100%"><p>Encontre os oito pares! Cada tentativa conta para seu recorde.</p><div class="cards">'+vals.map((v,i)=>'<button class="memory" data-i="'+i+'">❔</button>').join('')+'</div><p id="ms" class="score">Pares: 0/8 · Jogadas: 0</p><p id="memoryBest" style="color:var(--muted);font-size:13px"></p></div>';loadMemoryBest().then(r=>{const e=document.getElementById('memoryBest');if(e)e.textContent=r?'Seu recorde: '+r.best_score+' jogadas':'Ainda sem recorde. Boa sorte!'});area.querySelectorAll('.memory').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.i;if(lock||btn.textContent!=='❔')return;btn.textContent=vals[i];if(first===null){first=btn;return}moves++;if(vals[i]===vals[+first.dataset.i]){pairs++;first=null;document.getElementById('ms').textContent='Pares: '+pairs+'/8 · Jogadas: '+moves;if(pairs===8){let elapsed=Date.now()-start;document.getElementById('ms').textContent='🎉 Concluído! '+moves+' jogadas · '+Math.round(elapsed/1000)+' s';saveMemoryRecord(moves,elapsed)}}else{lock=true;let prev=first;first=null;document.getElementById('ms').textContent='Pares: '+pairs+'/8 · Jogadas: '+moves;setTimeout(()=>{btn.textContent='❔';prev.textContent='❔';lock=false},750)}})}
 function rpsGame(){area.innerHTML='<div><p>Escolha sua jogada:</p><div><button class="action" data-v="Pedra">✊ Pedra</button><button class="action" data-v="Papel">✋ Papel</button><button class="action" data-v="Tesoura">✌️ Tesoura</button></div><p id="rs">Faça sua escolha!</p><p id="rscore">Vitórias: 0 · Derrotas: 0 · Empates: 0</p></div>';let w=0,l=0,d=0;area.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{let a=b.dataset.v,c=['Pedra','Papel','Tesoura'][Math.floor(Math.random()*3)],r=a===c?'Empate!':((a==='Pedra'&&c==='Tesoura')||(a==='Papel'&&c==='Pedra')||(a==='Tesoura'&&c==='Papel'))?'Você venceu!':'O computador venceu!';if(r==='Você venceu!')w++;else if(r==='O computador venceu!')l++;else d++;document.getElementById('rs').textContent='Você: '+a+' · Computador: '+c+' — '+r;document.getElementById('rscore').textContent='Vitórias: '+w+' · Derrotas: '+l+' · Empates: '+d})}
+
+async function loadMemoryBest(){const client=window.gameZoneSupabase,id=window.gameZoneUserId;if(client&&id){const {data}=await client.from('game_records').select('best_score,best_time_ms,attempts').eq('user_id',id).eq('game_slug','memory').maybeSingle();return data}try{return JSON.parse(localStorage.getItem('gz-memory-record')||'null')}catch(e){return null}}
+function showRecordTime(ms){return Math.max(1,Math.round((ms||0)/1000))+' s'}
+async function saveMemoryRecord(moves,elapsed){const client=window.gameZoneSupabase,id=window.gameZoneUserId,old=await loadMemoryBest(),better=!old||moves<old.best_score||(moves===old.best_score&&elapsed<old.best_time_ms),record={best_score:better?moves:old.best_score,best_time_ms:better?elapsed:old.best_time_ms,attempts:(old?.attempts||0)+1};if(client&&id){const {error}=await client.from('game_records').upsert({user_id:id,game_slug:'memory',best_score:record.best_score,best_time_ms:record.best_time_ms,attempts:record.attempts,updated_at:new Date().toISOString()},{onConflict:'user_id,game_slug'});if(error){const e=document.getElementById('ms');if(e)e.textContent+=' · Falha ao salvar'}}else localStorage.setItem('gz-memory-record',JSON.stringify(record));const best=document.getElementById('memoryBest');if(best)best.textContent=(better?'Novo recorde! ':'Recorde: ')+record.best_score+' jogadas · '+showRecordTime(record.best_time_ms);refreshMyRecords()}
+async function refreshMyRecords(){const el=document.getElementById('myRecords');if(!el)return;const client=window.gameZoneSupabase,id=window.gameZoneUserId;if(!client||!id){el.textContent='Entre na conta para guardar seus recordes entre dispositivos.';return}const {data,error}=await client.from('game_records').select('best_score,best_time_ms,attempts').eq('user_id',id).eq('game_slug','memory').maybeSingle();if(error){el.textContent='Não foi possível carregar seus recordes.';return}el.innerHTML=data?'<strong>Seu recorde no Jogo da Memória</strong><br>'+data.best_score+' jogadas · '+showRecordTime(data.best_time_ms)+' · '+data.attempts+' partidas':'Você ainda não tem recordes. Jogue o Jogo da Memória para começar!'}
 </script>
 
 <style>
@@ -79,7 +83,7 @@ function rpsGame(){area.innerHTML='<div><p>Escolha sua jogada:</p><div><button c
 </div>
 <div id="profilePanel" style="display:none">
 <div class="account-profile"><strong id="profileUsername"></strong><p id="profileEmail" style="color:var(--muted);margin-bottom:0"></p></div>
-<div id="adminBadge" class="admin-label" style="display:none">ADMINISTRADOR</div><button class="action" id="accountLogout" type="button">Sair da conta</button><button class="action danger" id="deleteAccount" type="button">Excluir Conta</button>
+<div id="adminBadge" class="admin-label" style="display:none">ADMINISTRADOR</div><div id="myRecords" class="records-card">Carregando recordes pessoais...</div><button class="action" id="accountLogout" type="button">Sair da conta</button><button class="action danger" id="deleteAccount" type="button">Excluir Conta</button>
 <p class="account-status" id="profileStatus" role="status"></p>
 </div>
 </div></div>
@@ -90,6 +94,7 @@ const supabase = createClient(
   'https://phmlrbydvqdtmwscncla.supabase.co',
   'sb_publishable_9K68vqYh2u_n7Rwf6vMCoQ_c5wtrz39'
 );
+window.gameZoneSupabase = supabase;
 
 const accountModal = document.getElementById('accountModal');
 const authForms = document.getElementById('authForms');
@@ -113,6 +118,7 @@ accountModal.addEventListener('click', event => { if (event.target === accountMo
 
 async function showUser(user) {
   activeUser = user;
+  window.gameZoneUserId = user?.id || null;
   if (!user) {
     authForms.style.display = 'block';
     profileSetup.style.display = 'none';
@@ -136,7 +142,7 @@ async function showUser(user) {
     if (savedUsername) {
       const { error: insertError } = await supabase.from('profiles')
         .insert({ id: user.id, username: savedUsername });
-      if (!insertError) return showUser(user);
+      if (!insertError) { const refreshed = await supabase.auth.refreshSession(); return showUser(refreshed.data?.user || user); }
       if (insertError.code !== '23505') {
         authForms.style.display = 'none';
         profilePanel.style.display = 'none';
@@ -156,6 +162,7 @@ async function showUser(user) {
     return;
   }
 
+  if (profile.username.toLowerCase() === 'vipro14' && user.app_metadata?.app_role !== 'admin') { const refreshed = await supabase.auth.refreshSession(); if (refreshed.data?.user) { user = refreshed.data.user; activeUser = user; window.gameZoneUserId = user.id; } }
   authForms.style.display = 'none';
   profileSetup.style.display = 'none';
   profilePanel.style.display = 'block';
@@ -164,6 +171,7 @@ async function showUser(user) {
   accountOpen.textContent = '@' + profile.username;
   document.getElementById('adminBadge').style.display = user.app_metadata?.app_role === 'admin' ? 'inline-block' : 'none';
   profileStatus.textContent = 'Sua conta está conectada.';
+  await refreshMyRecords();
 }
 
 document.getElementById('accountSignup').addEventListener('click', async () => {
@@ -217,7 +225,8 @@ document.getElementById('saveProfileUsername').addEventListener('click', async (
       : 'Não foi possível salvar. Tente novamente.';
     return;
   }
-  await showUser(activeUser);
+  const refreshed = await supabase.auth.refreshSession();
+  await showUser(refreshed.data?.user || activeUser);
 });
 
 document.getElementById('deleteAccount').addEventListener('click', async () => {
