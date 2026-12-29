@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAME ZONE — Jogue agora!</title>
+<style>
+:root{--bg:#101322;--panel:#1b2035;--panel2:#242b45;--text:#f7f8ff;--muted:#aab2cc;--accent:#7c5cff;--cyan:#29d6c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#292052 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101322eF;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
+.top{max-width:1100px;margin:auto;padding:17px 22px;display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:950;letter-spacing:1px}.logo span{color:var(--cyan)}
+.search{flex:1;max-width:430px;background:var(--panel);border:1px solid #ffffff20;border-radius:13px;padding:12px 15px;color:white;font-size:15px;outline:none}.search:focus{border-color:var(--cyan)}
+main{max-width:1100px;margin:34px auto;padding:0 22px}.hero{padding:35px;border-radius:23px;background:linear-gradient(120deg,#6246ea,#273e87 65%,#167d86);margin-bottom:30px;overflow:hidden}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 8px}.hero p{margin:0;color:#e3e8ff;font-size:16px}
+h2{font-size:22px;margin:28px 0 15px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}.filter{border:1px solid #ffffff20;background:var(--panel);color:var(--text);padding:9px 15px;border-radius:30px;cursor:pointer}.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}.game{background:var(--panel);border:1px solid #ffffff12;border-radius:17px;overflow:hidden;transition:.18s;cursor:pointer}.game:hover{transform:translateY(-4px);border-color:#8c7aff}.thumb{height:135px;display:grid;place-items:center;font-size:56px;background:linear-gradient(135deg,#303b68,#25213f)}.game:nth-child(2) .thumb{background:linear-gradient(135deg,#075e65,#263c6a)}.game:nth-child(3) .thumb{background:linear-gradient(135deg,#75418d,#303b68)}.game:nth-child(4) .thumb{background:linear-gradient(135deg,#e46b30,#713e91)}.info{padding:14px}.info strong{display:block;font-size:16px}.info small{color:var(--muted)}.tag{display:inline-block;margin-top:9px;font-size:11px;color:#bfc7ff;background:#ffffff12;padding:4px 8px;border-radius:20px}
+.empty{display:none;color:var(--muted);padding:25px;text-align:center}.footer{color:var(--muted);text-align:center;padding:35px 10px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#080a13eF;z-index:10;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.box{width:min(600px,100%);background:var(--panel);border:1px solid #ffffff20;border-radius:20px;padding:22px;position:relative}.close{position:absolute;right:15px;top:12px;border:0;background:#ffffff18;color:white;border-radius:9px;padding:7px 11px;cursor:pointer}.box h2{margin:0 40px 18px 0}.playarea{min-height:220px;background:var(--panel2);border-radius:14px;padding:18px;display:grid;place-items:center;text-align:center}.action{background:var(--accent);border:0;color:white;padding:11px 16px;border-radius:11px;font-weight:700;cursor:pointer;margin:5px}.action:hover{filter:brightness(1.15)}.target{font-size:48px;cursor:pointer}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:360px}.memory{font-size:27px;height:65px;background:#394365;border:0;border-radius:10px;cursor:pointer;color:white}.score{color:var(--cyan);font-weight:800;margin-top:12px}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"></div></header>
+<main>
+<section class="hero"><h1>Seu próximo jogo começa aqui.</h1><p>Escolha um jogo, divirta-se e descubra novos desafios!</p></section>
+<h2>Explorar jogos</h2>
+<nav class="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Ação">Ação</button><button class="filter" data-cat="Clássicos">Clássicos</button><button class="filter" data-cat="Raciocínio">Raciocínio</button></nav>
+<section class="grid" id="games">
+<article class="game" data-name="Clique no alvo" data-cat="Ação" data-game="target"><div class="thumb">🎯</div><div class="info"><strong>Clique no alvo</strong><small>Acerta o alvo antes que o tempo acabe.</small><br><span class="tag">Ação</span></div></article>
+<article class="game" data-name="Jogo da memória" data-cat="Raciocínio" data-game="memory"><div class="thumb">🧠</div><div class="info"><strong>Jogo da memória</strong><small>Encontre todos os pares.</small><br><span class="tag">Raciocínio</span></div></article>
+<article class="game" data-name="Pedra papel e tesoura" data-cat="Clássicos" data-game="rps"><div class="thumb">✊</div><div class="info"><strong>Pedra, papel e tesoura</strong><small>Desafie o computador.</small><br><span class="tag">Clássicos</span></div></article>
+<article class="game" data-name="Subway Surfers" data-cat="Ação" data-game="external"><div class="thumb">🚆</div><div class="info"><strong>Subway Surfers</strong><small>Jogue a versão disponível no Poki.</small><br><span class="tag">Ação · Externo</span></div></article>
+</section><div class="empty" id="empty">Nenhum jogo encontrado.</div>
+<div class="footer">GAME ZONE · Feito para quem gosta de jogar.</div>
+</main>
+<div class="modal" id="modal"><div class="box"><button class="close" id="close">Fechar ✕</button><h2 id="gameTitle"></h2><div class="playarea" id="playarea"></div></div></div>
+<script>
+const games=[...document.querySelectorAll('.game')],search=document.getElementById('search'),empty=document.getElementById('empty');let category='Todos';
+function filter(){let q=search.value.toLowerCase(),shown=0;games.forEach(g=>{let ok=g.dataset.name.toLowerCase().includes(q)&&(category==='Todos'||g.dataset.cat===category);g.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
+search.addEventListener('input',filter);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;filter()}));
+const modal=document.getElementById('modal'),area=document.getElementById('playarea'),title=document.getElementById('gameTitle');document.getElementById('close').onclick=()=>modal.classList.remove('show');modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+games.forEach(g=>g.addEventListener('click',()=>openGame(g.dataset.game,g.dataset.name)));
+function openGame(type,name){if(type==='external'){window.open('https://poki.com/br/g/subway-surfers','_blank','noopener');return}title.textContent=name;modal.classList.add('show');if(type==='target')targetGame();if(type==='memory')memoryGame();if(type==='rps')rpsGame()}
+function targetGame(){let score=0,left=15,timer;area.innerHTML='<div><p>Clique no alvo o máximo que conseguir em 15 segundos!</p><div class="score" id="ts">Pontos: 0</div><div id="target" class="target">🎯</div><p id="time">Tempo: 15</p><button class="action" id="start">Começar</button></div>';document.getElementById('start').onclick=()=>{score=0;left=15;document.getElementById('ts').textContent='Pontos: 0';document.getElementById('target').onclick=()=>{score++;document.getElementById('ts').textContent='Pontos: '+score};timer=setInterval(()=>{left--;document.getElementById('time').textContent='Tempo: '+left;if(left<=0){clearInterval(timer);document.getElementById('target').onclick=null;document.getElementById('time').textContent='Fim! Pontuação: '+score}},1000)}}
+function memoryGame(){let vals=['🐶','🐱','🚀','🍕','⚽','🌈','🐶','🐱','🚀','🍕','⚽','🌈'].sort(()=>Math.random()-.5),first=null,lock=false,pairs=0;area.innerHTML='<div><p>Encontre os seis pares!</p><div class="cards">'+vals.map((v,i)=>'<button class="memory" data-i="'+i+'">❔</button>').join('')+'</div><p id="ms">Pares encontrados: 0/6</p></div>';area.querySelectorAll('.memory').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.i;if(lock||btn.textContent!=='❔')return;btn.textContent=vals[i];if(first===null){first=btn;return}if(vals[i]===vals[+first.dataset.i]){pairs++;first=null;document.getElementById('ms').textContent='Pares encontrados: '+pairs+'/6';if(pairs===6)document.getElementById('ms').textContent='🎉 Você encontrou todos os pares!'}else{lock=true;let prev=first;first=null;setTimeout(()=>{btn.textContent='❔';prev.textContent='❔';lock=false},750)}})}
+function rpsGame(){area.innerHTML='<div><p>Escolha sua jogada:</p><div><button class="action" data-v="Pedra">✊ Pedra</button><button class="action" data-v="Papel">✋ Papel</button><button class="action" data-v="Tesoura">✌️ Tesoura</button></div><p id="rs">Faça sua escolha!</p><p id="rscore">Vitórias: 0 · Derrotas: 0 · Empates: 0</p></div>';let w=0,l=0,d=0;area.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{let a=b.dataset.v,c=['Pedra','Papel','Tesoura'][Math.floor(Math.random()*3)],r=a===c?'Empate!':((a==='Pedra'&&c==='Tesoura')||(a==='Papel'&&c==='Pedra')||(a==='Tesoura'&&c==='Papel'))?'Você venceu!':'O computador venceu!';if(r==='Você venceu!')w++;else if(r==='O computador venceu!')l++;else d++;document.getElementById('rs').textContent='Você: '+a+' · Computador: '+c+' — '+r;document.getElementById('rscore').textContent='Vitórias: '+w+' · Derrotas: '+l+' · Empates: '+d})}
+</script>
+</body></html>
