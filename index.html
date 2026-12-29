@@ -20,7 +20,7 @@ h2{font-size:22px;margin:28px 0 15px}.filters{display:flex;gap:9px;flex-wrap:wra
 </style>
 </head>
 <body>
-<header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"><div class="top-actions"><div id="google_translate_element" aria-label="Escolher idioma"></div><button id="accountOpen" type="button">Entrar / Criar conta</button></div></div></header>
+<header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"><div class="top-actions"><select id="languageSelect" aria-label="Escolher idioma"><option value="pt">Português</option></select><button id="accountOpen" type="button">Entrar / Criar conta</button></div></div></header>
 <main>
 <section class="hero"><h1>Seu próximo jogo começa aqui.</h1><p>Escolha um jogo, divirta-se e descubra novos desafios!</p></section>
 <h2>Explorar jogos</h2>
@@ -55,7 +55,7 @@ async function refreshMyRecords(){const el=document.getElementById('myRecords');
 </script>
 
 <style>
-#accountOpen{border:1px solid #ffffff30;background:linear-gradient(120deg,#7657ff,#3c8ddc);color:white;padding:11px 17px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto}#google_translate_element{max-width:155px;color:#111}.goog-te-gadget{font-family:inherit!important;color:#ddd!important}.goog-te-gadget .goog-te-combo{max-width:155px;padding:9px;border-radius:9px;background:#1b2035;color:white;border:1px solid #ffffff30}.goog-te-banner-frame{display:none!important}body{top:0!important}.admin-label{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#5b3fa8;color:#eee2ff;font-size:12px;font-weight:800}.danger{background:#9f303f}.danger:hover{filter:brightness(1.15)}
+#accountOpen{border:1px solid #ffffff30;background:linear-gradient(120deg,#7657ff,#3c8ddc);color:white;padding:11px 17px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto}#languageSelect{max-width:175px;padding:9px 10px;border-radius:10px;background:var(--panel);color:white;border:1px solid #ffffff30}.goog-te-gadget{font-family:inherit!important;color:#ddd!important}.goog-te-gadget .goog-te-combo{max-width:155px;padding:9px;border-radius:9px;background:#1b2035;color:white;border:1px solid #ffffff30}.goog-te-banner-frame{display:none!important}body{top:0!important}.admin-label{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#5b3fa8;color:#eee2ff;font-size:12px;font-weight:800}.danger{background:#9f303f}.danger:hover{filter:brightness(1.15)}
 .account-box{max-width:460px}.account-field{width:100%;display:block;margin:9px 0 14px;padding:12px 13px;border-radius:10px;border:1px solid #ffffff25;background:#111629;color:white;font-size:15px;outline:none}.account-field:focus{border-color:var(--cyan)}.account-label{display:block;color:var(--muted);font-size:13px;margin-top:10px}.account-status{min-height:22px;color:var(--cyan);font-size:14px;margin-top:12px;line-height:1.4}.account-secondary{background:#ffffff18}.account-profile{background:var(--panel2);padding:16px;border-radius:13px;margin:12px 0}.account-profile strong{font-size:20px}
 @media(max-width:600px){.top-actions{width:100%;justify-content:space-between}.top{gap:12px}.search{max-width:none;order:3;flex-basis:100%}#accountOpen{width:auto}}
 </style>
@@ -261,9 +261,36 @@ const { data: { session } } = await supabase.auth.getSession();
 await showUser(session?.user ?? null);
 </script>
 <script>
-window.googleTranslateElementInit = function() {
-  new google.translate.TranslateElement({pageLanguage: "pt", includedLanguages: "af,sq,am,ar,hy,az,eu,be,bn,bs,bg,my,ca,ceb,zh-CN,zh-TW,co,hr,cs,da,nl,en,eo,et,tl,fi,fr,fy,gl,ka,de,el,gu,ht,ha,haw,he,hi,hmn,hu,is,ig,id,ga,it,ja,jv,kn,kk,km,rw,ko,ku,ky,lo,la,lv,lt,lb,mk,mg,ms,ml,mt,mi,mr,mn,ne,no,ny,or,ps,fa,pl,pt,pa,ro,ru,sm,gd,sr,st,sn,sd,si,sk,sl,so,es,su,sw,sv,tg,ta,tt,te,th,tr,tk,uk,ur,ug,uz,vi,cy,xh,yi,yo,zu"}, "google_translate_element");
-};
-(function(){var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";s.async=true;document.head.appendChild(s);})();
-</script>
-</body></html>
+const languageOptions=[
+['pt','Português'],['en','English'],['es','Español'],['fr','Français'],['de','Deutsch'],['it','Italiano'],['ja','日本語'],['ko','한국어'],['zh-CN','中文（简体）'],['zh-TW','中文（繁體）'],['ar','العربية'],['hi','हिन्दी'],['bn','বাংলা'],['ru','Русский'],['uk','Українська'],['nl','Nederlands'],['sv','Svenska'],['no','Norsk'],['da','Dansk'],['fi','Suomi'],['pl','Polski'],['cs','Čeština'],['sk','Slovenčina'],['hu','Magyar'],['ro','Română'],['bg','Български'],['el','Ελληνικά'],['tr','Türkçe'],['he','עברית'],['fa','فارسی'],['ur','اردو'],['id','Bahasa Indonesia'],['ms','Bahasa Melayu'],['vi','Tiếng Việt'],['th','ไทย'],['tl','Filipino'],['sw','Kiswahili'],['af','Afrikaans'],['sq','Shqip'],['am','አማርኛ'],['hy','Հայերեն'],['az','Azərbaycanca'],['eu','Euskara'],['be','Беларуская'],['ca','Català'],['et','Eesti'],['gl','Galego'],['ka','ქართული'],['gu','ગુજરાતી'],['is','Íslenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['kn','ಕನ್ನಡ'],['kk','Қазақша'],['km','ខ្មែរ'],['lo','ລາວ'],['lv','Latviešu'],['lt','Lietuvių'],['mk','Македонски'],['ml','മലയാളം'],['mr','मराठी'],['ne','नेपाली'],['pa','ਪੰਜਾਬੀ'],['sr','Српски'],['si','සිංහල'],['sl','Slovenščina'],['ta','தமிழ்'],['te','తెలుగు'],['uz','O‘zbekcha'],['cy','Cymraeg'],['xh','isiXhosa'],['yo','Yorùbá'],['zu','isiZulu']];
+const languageSelect=document.getElementById('languageSelect');
+languageOptions.slice(1).forEach(([code,label])=>{const option=document.createElement('option');option.value=code;option.textContent=label;languageSelect.appendChild(option)});
+const translationOriginals=new WeakMap();
+let translating=false;
+async function translateOne(text,target){
+ const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=pt|'+encodeURIComponent(target);
+ const response=await fetch(url);
+ if(!response.ok)throw new Error('translation service unavailable');
+ const data=await response.json();
+ if(!data.responseData||!data.responseData.translatedText)throw new Error('translation failed');
+ return data.responseData.translatedText;
+}
+async function translatePage(target){
+ if(translating)return;
+ translating=true;
+ const elements=[...document.querySelectorAll('.hero h1,.hero p,h2,.filter,.game .info strong,.game .info small,.game .info .tag,.footer,.account-label')];
+ elements.forEach(el=>{if(!translationOriginals.has(el))translationOriginals.set(el,el.dataset.original||el.textContent)});
+ if(target==='pt'){elements.forEach(el=>el.textContent=translationOriginals.get(el));translating=false;return}
+ try{
+  for(let i=0;i<elements.length;i++){
+   const original=translationOriginals.get(elements[i]);
+   if(!original||original==='N/A')continue;
+   elements[i].textContent=await translateOne(original,target);
+  }
+ }catch(error){
+  alert('O serviço MyMemory está temporariamente indisponível ou atingiu o limite gratuito. Tente novamente mais tarde.');
+ }
+ translating=false;
+}
+languageSelect.addEventListener('change',()=>translatePage(languageSelect.value));
+</script></body></html>
