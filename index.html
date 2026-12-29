@@ -278,7 +278,7 @@ async function translateOne(text,target){
 async function translatePage(target){
  if(translating)return;
  translating=true;
- const elements=[...document.querySelectorAll('.hero h1,.hero p,h2,.filter,.game .info strong,.game .info small,.game .info .tag,.footer,.account-label')];
+ const elements=[...document.querySelectorAll('.hero h1,.hero p,h2,.filter,.game .info strong,.game .info small,.game .info .tag,.footer,.account-label,#accountOpen,.account-box p,.account-box button,.close,#myRecords,.frame-help,.action')];
  elements.forEach(el=>{if(!translationOriginals.has(el))translationOriginals.set(el,el.dataset.original||el.textContent)});
  if(target==='pt'){elements.forEach(el=>el.textContent=translationOriginals.get(el));translating=false;return}
  try{
