@@ -71,7 +71,7 @@ h2{font-size:22px;margin:28px 0 15px}.filters{display:flex;gap:9px;flex-wrap:wra
 .react-btn.ready{background:#159d70}
 @media(max-width:600px){.cards.memory-board{gap:5px}.memory{padding:2px}.card-back{font-size:20px}.box{padding:14px}.hanoi{gap:3px}}
 .code-legend{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:12px auto;max-width:360px;font-size:12px;color:var(--muted)}.code-legend span{display:flex;align-items:center;gap:8px}.pin{width:13px;height:13px;border-radius:50%;display:inline-block}.pin.exact{background:#2ccf89}.pin.present{background:#f2c94c}.pin.absent{background:#58647d}.code-entry{letter-spacing:9px;font-size:23px;text-align:center}.code-history{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;width:100%;max-width:300px;margin:14px auto}.code-row{display:flex;justify-content:center;gap:8px}.code-digit{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;font-size:19px;font-weight:900;color:#0c1322}.code-digit.exact{background:#2ccf89}.code-digit.present{background:#f2c94c}.code-digit.absent{background:#58647d;color:white}.chess-wrap{width:100%;max-width:530px}.chess-turn{font-weight:900;color:var(--cyan)}.chess-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,480px);aspect-ratio:1;margin:10px auto;border:5px solid #151d35;border-radius:8px;overflow:hidden}.chess-square{border:0;display:grid;place-items:center;padding:0;font-family:serif;font-size:clamp(22px,5.5vw,42px);cursor:pointer}.chess-square.light{background:#e8dfca;color:#242b3c}.chess-square.dark{background:#7287a7;color:#172033}.chess-square.chosen{box-shadow:inset 0 0 0 4px #ffe16b}.chess-square.move-target{box-shadow:inset 0 0 0 5px #29d6c5}.chess-help{font-size:12px;color:var(--muted);line-height:1.5}@media(max-width:560px){.chess-square{font-size:clamp(20px,7vw,34px)}}
-.admin-history{display:grid;gap:9px}.admin-history-item,.admin-log-row,.admin-popular-row{background:#ffffff0b;border:1px solid #ffffff15;border-radius:11px;padding:11px}.admin-history-item p{margin:0 0 7px;white-space:pre-wrap;overflow-wrap:anywhere}.admin-history-item small,.admin-log-row small{display:block;color:var(--muted);font-size:11px}.admin-history-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.admin-history-actions .action{font-size:12px;padding:7px 10px}.admin-popular-row{display:flex;justify-content:space-between;gap:10px;align-items:center}.admin-popular-row strong{color:var(--cyan);white-space:nowrap}.admin-log-row{display:grid;gap:3px}.admin-log-row span{font-size:13px;color:var(--muted)}
+.game.admin-featured{border-color:#e7bd55;box-shadow:0 0 0 1px #e7bd5544}.game.admin-featured .tag:after{content:" · ⭐ DESTAQUE";color:#ffe5a3}.admin-player-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 9px;background:#ffffff0d;border-radius:8px;width:100%}.admin-player-row small{color:var(--muted)}.maintenance-banner{display:none;margin:16px 0;padding:14px;border:1px solid #e7bd55;border-radius:12px;background:#4b351c;color:#ffe5a3;font-weight:800}.admin-history{display:grid;gap:9px}.admin-history-item,.admin-log-row,.admin-popular-row{background:#ffffff0b;border:1px solid #ffffff15;border-radius:11px;padding:11px}.admin-history-item p{margin:0 0 7px;white-space:pre-wrap;overflow-wrap:anywhere}.admin-history-item small,.admin-log-row small{display:block;color:var(--muted);font-size:11px}.admin-history-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.admin-history-actions .action{font-size:12px;padding:7px 10px}.admin-popular-row{display:flex;justify-content:space-between;gap:10px;align-items:center}.admin-popular-row strong{color:var(--cyan);white-space:nowrap}.admin-log-row{display:grid;gap:3px}.admin-log-row span{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -224,7 +224,11 @@ async function refreshMyRecords(){const el=document.getElementById('myRecords');
     <div class="admin-stat"><strong id="adminUsersCount">—</strong><span>Jogadores cadastrados</span></div>
     <div class="admin-stat"><strong id="adminRecordsCount">—</strong><span>Recordes salvos</span></div>
   </div>
-  <div class="admin-section"><h4>👥 Jogadores do GAME ZONE</h4><p class="admin-hint">Lista de nomes de usuário. E-mails e senhas não são exibidos.</p><div id="adminUsersList" class="admin-list">Carregando...</div></div>
+  <div class="admin-section"><h4>👥 Gestão de jogadores</h4><p class="admin-hint">Pesquise jogadores e consulte a data de cadastro. Dados privados não são exibidos.</p><input id="adminPlayerSearch" class="account-field" placeholder="Pesquisar jogador..." type="search"><div id="adminUsersList" class="admin-list">Carregando...</div><p id="adminPlayerCount" class="admin-hint"></p></div>
+  <div class="admin-section"><h4>📊 Estatísticas avançadas</h4><div class="admin-stats"><div class="admin-stat"><strong id="adminNewUsers">—</strong><span>Novos jogadores (7 dias)</span></div><div class="admin-stat"><strong id="adminActivePlayers">—</strong><span>Jogadores com recordes</span></div></div></div>
+  <div class="admin-section"><h4>🛠️ Controle do site</h4><label class="admin-hint" style="display:block;margin:8px 0"><input id="adminMaintenanceMode" type="checkbox"> Ativar modo de manutenção (exibe um aviso no site)</label><label class="account-label" for="adminHomeMessage">Mensagem da página inicial</label><input id="adminHomeMessage" class="account-field" maxlength="140" placeholder="Mensagem exibida no início"><button class="action" id="saveAdminSettings" type="button">Salvar configurações</button><p id="adminSettingsStatus" class="account-status" role="status"></p></div>
+  <div class="admin-section"><h4>🎮 Gestão dos jogos</h4><p class="admin-hint">Digite os IDs dos jogos separados por vírgula. IDs próprios: memory, 2048, ttt, guess, reaction, colors, anagram, words, slide, maze, lights, quiz, checkers, code, chess. Para jogos externos, use o nome exato.</p><label class="account-label" for="adminHiddenGames">Jogos ocultos</label><textarea id="adminHiddenGames" class="account-field" rows="2" placeholder="ex.: memory, chess"></textarea><label class="account-label" for="adminFeaturedGames">Jogos em destaque</label><textarea id="adminFeaturedGames" class="account-field" rows="2" placeholder="ex.: 2048, Temple Run"></textarea><button class="action" id="saveGameSettings" type="button">Salvar gestão de jogos</button><p id="adminGameSettingsStatus" class="account-status" role="status"></p></div>
+  <div class="admin-section"><h4>🛡️ SUPER ADMIN</h4><p class="admin-hint">Centro de controle com permissões administrativas, estado do site e registo de atividades. Ações sensíveis continuam protegidas pelo banco de dados.</p><div id="superAdminStatus" class="admin-stat"><strong>Protegido</strong><span>Autorização verificada pelo Supabase</span></div><button class="action account-secondary" id="superAdminRefresh" type="button">Verificar estado do sistema</button></div>
   <div class="admin-section"><h4>📢 Publicar aviso para todos</h4><textarea id="adminAnnouncementInput" class="account-field" maxlength="240" rows="3" placeholder="Escreva um aviso (máximo de 240 caracteres)"></textarea><button class="action" id="publishAnnouncement" type="button">Publicar aviso</button><p id="adminAnnouncementStatus" class="account-status" role="status"></p></div>
   <div class="admin-section"><h4>🗂️ Histórico de avisos</h4><p class="admin-hint">Edite, fixe ou exclua avisos publicados.</p><div id="adminAnnouncementHistory" class="admin-history">Carregando avisos...</div></div>
   <div class="admin-section"><h4>🏆 Jogos mais populares</h4><p class="admin-hint">Ranking baseado na quantidade de recordes salvos por jogo.</p><div id="adminPopularGames" class="admin-history">Carregando estatísticas...</div></div>
@@ -292,7 +296,7 @@ async function loadAdminPanel() {
   if (!activeUser || activeUser.app_metadata?.app_role !== 'admin') { panel.style.display='none'; return; }
   panel.style.display='block';
   const [users, records] = await Promise.all([
-    supabase.from('profiles').select('username',{count:'exact'}).order('username').limit(250),
+    supabase.from('profiles').select('username,created_at',{count:'exact'}).order('username').limit(500),
     supabase.from('game_records').select('*',{count:'exact',head:true})
   ]);
   document.getElementById('adminUsersCount').textContent = users.error ? '—' : String(users.count ?? users.data.length);
@@ -301,8 +305,8 @@ async function loadAdminPanel() {
   list.replaceChildren();
   if (users.error) { list.textContent='Não foi possível carregar os jogadores.'; }
   else if (!users.data.length) { list.textContent='Ainda não há jogadores cadastrados.'; }
-  else users.data.forEach(row => { const tag=document.createElement('span'); tag.className='admin-user'; tag.textContent='@'+row.username; list.append(tag); });
-  await Promise.all([loadAdminAnnouncements(),loadPopularGames(),loadAdminLogs()]);
+  else { const renderPlayers=(term='')=>{list.replaceChildren();const rows=users.data.filter(row=>row.username.toLowerCase().includes(term.toLowerCase()));if(!rows.length){list.textContent='Nenhum jogador encontrado.';return;}rows.forEach(row=>{const item=document.createElement('div');item.className='admin-player-row';const name=document.createElement('strong');name.textContent='@'+row.username;const date=document.createElement('small');date.textContent='Cadastro: '+new Date(row.created_at).toLocaleDateString('pt-BR');item.append(name,date);list.append(item);});};renderPlayers();document.getElementById('adminPlayerSearch').oninput=e=>renderPlayers(e.target.value);document.getElementById('adminPlayerCount').textContent=users.count+' jogador(es) cadastrados.';const week=Date.now()-7*86400000;document.getElementById('adminNewUsers').textContent=users.data.filter(row=>new Date(row.created_at).getTime()>=week).length;}
+  document.getElementById('adminActivePlayers').textContent=records.error?'—':String((await supabase.from('game_records').select('user_id')).data?.length??0);await Promise.all([loadAdminAnnouncements(),loadPopularGames(),loadAdminLogs(),loadAdminSettings()]);
 }
 document.getElementById('publishAnnouncement').addEventListener('click', async () => {
   const input=document.getElementById('adminAnnouncementInput');
@@ -375,6 +379,54 @@ async function loadAdminLogs() {
   if(!data?.length){host.textContent='Nenhuma ação administrativa registrada ainda.';return;}
   data.forEach(item=>{const line=document.createElement('div');line.className='admin-log-row';const label=document.createElement('strong');label.textContent=item.action;const detail=document.createElement('span');detail.textContent=item.details;const date=document.createElement('small');date.textContent=new Date(item.created_at).toLocaleString('pt-BR');line.append(label,detail,date);host.append(line);});
 }
+
+
+let currentAdminSettings={maintenance_mode:false,homepage_message:'Escolha um jogo, divirta-se e descubra novos desafios!',hidden_games:[],featured_games:[]};
+function normalizeGameList(value){return value.split(',').map(x=>x.trim()).filter(Boolean);}
+function applyGameSettings(settings){
+ const hidden=new Set(settings.hidden_games||[]),featured=new Set(settings.featured_games||[]);
+ document.querySelectorAll('.game').forEach(card=>{const key=card.dataset.id||card.dataset.name;const hide=hidden.has(key)||hidden.has(card.dataset.name);card.style.display=hide?'none':'';const isFeatured=featured.has(key)||featured.has(card.dataset.name);card.classList.toggle('admin-featured',isFeatured);});
+}
+function applyPublicSettings(settings){
+ const hero=document.querySelector('.hero p');if(hero&&settings.homepage_message)hero.textContent=settings.homepage_message;
+ let banner=document.getElementById('maintenanceBanner');if(!banner){banner=document.createElement('div');banner.id='maintenanceBanner';banner.className='maintenance-banner';banner.textContent='🛠️ O GAME ZONE está em manutenção. Algumas funcionalidades podem estar temporariamente indisponíveis.';document.querySelector('main').prepend(banner);}
+ banner.style.display=settings.maintenance_mode?'block':'none';
+ applyGameSettings(settings);
+}
+async function loadPublicSettings(){
+ const {data,error}=await supabase.from('game_zone_settings').select('maintenance_mode,homepage_message,hidden_games,featured_games').eq('id',1).maybeSingle();
+ if(!error&&data){currentAdminSettings=data;applyPublicSettings(data);}
+}
+async function loadAdminSettings(){
+ const {data,error}=await supabase.from('game_zone_settings').select('*').eq('id',1).maybeSingle();
+ const status=document.getElementById('adminSettingsStatus');if(error||!data){if(status)status.textContent='Não foi possível carregar as configurações.';return;}
+ currentAdminSettings=data;
+ document.getElementById('adminMaintenanceMode').checked=!!data.maintenance_mode;
+ document.getElementById('adminHomeMessage').value=data.homepage_message||'';
+ document.getElementById('adminHiddenGames').value=(data.hidden_games||[]).join(', ');
+ document.getElementById('adminFeaturedGames').value=(data.featured_games||[]).join(', ');
+ applyPublicSettings(data);
+}
+async function saveAdminSettings(){
+ if(!activeUser||activeUser.app_metadata?.app_role!=='admin')return;
+ const settings={id:1,maintenance_mode:document.getElementById('adminMaintenanceMode').checked,homepage_message:document.getElementById('adminHomeMessage').value.trim()||'Escolha um jogo, divirta-se e descubra novos desafios!',hidden_games:normalizeGameList(document.getElementById('adminHiddenGames').value),featured_games:normalizeGameList(document.getElementById('adminFeaturedGames').value),updated_at:new Date().toISOString(),updated_by:activeUser.id};
+ const status=document.getElementById('adminSettingsStatus');status.textContent='Salvando...';
+ const {error}=await supabase.from('game_zone_settings').upsert(settings,{onConflict:'id'});
+ if(error){status.textContent='Falha ao salvar. Confirme se a sessão de administrador está atualizada.';return;}
+ currentAdminSettings=settings;applyPublicSettings(settings);status.textContent='Configurações salvas!';await writeAdminLog('Alteração das configurações do site','Modo de manutenção ou mensagem inicial');
+ await loadAdminLogs();
+}
+async function saveGameSettings(){
+ if(!activeUser||activeUser.app_metadata?.app_role!=='admin')return;
+ const settings={id:1,maintenance_mode:!!currentAdminSettings.maintenance_mode,homepage_message:currentAdminSettings.homepage_message||'Escolha um jogo, divirta-se e descubra novos desafios!',hidden_games:normalizeGameList(document.getElementById('adminHiddenGames').value),featured_games:normalizeGameList(document.getElementById('adminFeaturedGames').value),updated_at:new Date().toISOString(),updated_by:activeUser.id};
+ const status=document.getElementById('adminGameSettingsStatus');status.textContent='Salvando...';
+ const {error}=await supabase.from('game_zone_settings').upsert(settings,{onConflict:'id'});
+ if(error){status.textContent='Não foi possível salvar os jogos.';return;}
+ currentAdminSettings=settings;applyPublicSettings(settings);status.textContent='Gestão dos jogos atualizada!';await writeAdminLog('Gestão dos jogos','Lista de jogos ocultos/destacados atualizada');await loadAdminLogs();
+}
+document.getElementById('saveAdminSettings').addEventListener('click',saveAdminSettings);
+document.getElementById('saveGameSettings').addEventListener('click',saveGameSettings);
+document.getElementById('superAdminRefresh').addEventListener('click',async()=>{await loadAdminSettings();await loadAdminPanel();document.getElementById('superAdminStatus').querySelector('strong').textContent='Verificado';});
 
 document.getElementById('refreshAdminPanel').addEventListener('click', loadAdminPanel);
 document.getElementById('adminThemeButton').addEventListener('click', () => {
@@ -534,6 +586,7 @@ supabase.auth.onAuthStateChange((_event, session) => {
 const { data: { session } } = await supabase.auth.getSession();
 await showUser(session?.user ?? null);
 await loadPublicAnnouncements();
+await loadPublicSettings();
 </script>
 <script>
 const languageOptions=[
