@@ -76,6 +76,7 @@ h2{font-size:22px;margin:28px 0 15px}.filters{display:flex;gap:9px;flex-wrap:wra
 <header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"><div class="top-actions"><select id="languageSelect" aria-label="Escolher idioma"><option value="pt">Português</option></select><span id="translationStatus" aria-live="polite" style="font-size:11px;color:var(--muted)"></span><button id="accountOpen" type="button">Entrar / Criar conta</button></div></div></header>
 <main>
 <section class="hero"><h1>Seu próximo jogo começa aqui.</h1><p>Escolha um jogo, divirta-se e descubra novos desafios!</p></section>
+<section id="publicAnnouncements" class="announcements" style="display:none" aria-live="polite"><h2>📢 Avisos do GAME ZONE</h2><div id="announcementList"></div></section>
 <h2>Explorar jogos</h2>
 <nav class="filters" id="categoryFilters"><button class="filter active" data-cat="Todos">Todos</button></nav>
 <h2>Produzidos pelo GAME ZONE</h2><section class="grid" id="games"></section><div class="empty" id="empty">Nenhum jogo encontrado.</div><h2>Jogos de outros sites</h2><p class="section-note">Estes jogos pertencem aos seus criadores. Ao selecionar um, você será levado ao site original.</p><section class="grid" id="externalGames"></section>
@@ -186,6 +187,8 @@ async function refreshMyRecords(){const el=document.getElementById('myRecords');
 <style>
 #accountOpen{border:1px solid #ffffff30;background:linear-gradient(120deg,#7657ff,#3c8ddc);color:white;padding:11px 17px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto}#languageSelect{max-width:175px;padding:9px 10px;border-radius:10px;background:var(--panel);color:white;border:1px solid #ffffff30}.goog-te-gadget{font-family:inherit!important;color:#ddd!important}.goog-te-gadget .goog-te-combo{max-width:155px;padding:9px;border-radius:9px;background:#1b2035;color:white;border:1px solid #ffffff30}.goog-te-banner-frame{display:none!important}body{top:0!important}.admin-label{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#5b3fa8;color:#eee2ff;font-size:12px;font-weight:800}.danger{background:#9f303f}.danger:hover{filter:brightness(1.15)}
 .account-box{max-width:460px}.account-field{width:100%;display:block;margin:9px 0 14px;padding:12px 13px;border-radius:10px;border:1px solid #ffffff25;background:#111629;color:white;font-size:15px;outline:none}.account-field:focus{border-color:var(--cyan)}.account-label{display:block;color:var(--muted);font-size:13px;margin-top:10px}.account-status{min-height:22px;color:var(--cyan);font-size:14px;margin-top:12px;line-height:1.4}.account-secondary{background:#ffffff18}.account-profile{background:var(--panel2);padding:16px;border-radius:13px;margin:12px 0}.account-profile strong{font-size:20px}
+.announcements{margin:18px 0 24px;padding:18px;border:1px solid #29d6c566;border-radius:16px;background:#1b2035}.announcements h2{margin:0 0 12px}.announcement-item{padding:12px 14px;margin:8px 0;background:#ffffff0b;border-left:3px solid var(--cyan);border-radius:8px}.announcement-item small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.admin-panel{margin:16px 0;padding:17px;border:1px solid #e7bd5577;border-radius:16px;background:linear-gradient(145deg,#30284b,#1b2035);text-align:left}.admin-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.admin-heading small{color:#f3d58c;letter-spacing:2px;font-weight:900;font-size:10px}.admin-heading h3{margin:4px 0 14px;font-size:20px}.admin-chip{background:#e7bd5522;color:#ffe5a3;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:900}.admin-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-stat{background:#ffffff0c;padding:13px;border-radius:11px}.admin-stat strong{display:block;color:var(--cyan);font-size:25px}.admin-stat span,.admin-hint{font-size:12px;color:var(--muted)}.admin-section{border-top:1px solid #ffffff1c;margin-top:16px;padding-top:13px}.admin-section h4{margin:0 0 8px;font-size:15px}.admin-list{display:flex;flex-wrap:wrap;gap:7px;max-height:160px;overflow:auto}.admin-user{padding:6px 9px;border-radius:20px;background:#ffffff12;font-size:12px}.admin-panel .account-field{max-width:none}.admin-panel .action{margin-left:0}@media(max-width:480px){.admin-heading{align-items:flex-start}.admin-chip{font-size:10px}.admin-stat strong{font-size:21px}}
 @media(max-width:600px){.top-actions{width:100%;justify-content:space-between}.top{gap:12px}.search{max-width:none;order:3;flex-basis:100%}#accountOpen{width:auto}}
 </style>
 <div class="modal" id="accountModal"><div class="box account-box">
@@ -212,7 +215,19 @@ async function refreshMyRecords(){const el=document.getElementById('myRecords');
 </div>
 <div id="profilePanel" style="display:none">
 <div class="account-profile"><strong id="profileUsername"></strong><p id="profileEmail" style="color:var(--muted);margin-bottom:0"></p></div>
-<div id="adminBadge" class="admin-label" style="display:none">ADMINISTRADOR</div><div id="myRecords" class="records-card">Carregando recordes pessoais...</div><button class="action" id="accountLogout" type="button">Sair da conta</button><button class="action danger" id="deleteAccount" type="button">Excluir Conta</button>
+<div id="adminBadge" class="admin-label" style="display:none">👑 ADMINISTRADOR</div>
+<section id="adminPanel" class="admin-panel" style="display:none">
+  <div class="admin-heading"><div><small>ÁREA RESTRITA</small><h3>👑 Central do Administrador</h3></div><span class="admin-chip">ViPro14</span></div>
+  <div class="admin-stats">
+    <div class="admin-stat"><strong id="adminUsersCount">—</strong><span>Jogadores cadastrados</span></div>
+    <div class="admin-stat"><strong id="adminRecordsCount">—</strong><span>Recordes salvos</span></div>
+  </div>
+  <div class="admin-section"><h4>👥 Jogadores do GAME ZONE</h4><p class="admin-hint">Lista de nomes de usuário. E-mails e senhas não são exibidos.</p><div id="adminUsersList" class="admin-list">Carregando...</div></div>
+  <div class="admin-section"><h4>📢 Publicar aviso para todos</h4><textarea id="adminAnnouncementInput" class="account-field" maxlength="240" rows="3" placeholder="Escreva um aviso (máximo de 240 caracteres)"></textarea><button class="action" id="publishAnnouncement" type="button">Publicar aviso</button><p id="adminAnnouncementStatus" class="account-status" role="status"></p></div>
+  <div class="admin-section"><h4>🎨 Aparência</h4><p class="admin-hint">Altere o destaque visual neste navegador.</p><button class="action account-secondary" id="adminThemeButton" type="button">Alternar cor de destaque</button></div>
+  <button class="action account-secondary" id="refreshAdminPanel" type="button">↻ Atualizar estatísticas</button>
+</section>
+<div id="myRecords" class="records-card">Carregando recordes pessoais...</div><button class="action" id="accountLogout" type="button">Sair da conta</button><button class="action danger" id="deleteAccount" type="button">Excluir Conta</button>
 <p class="account-status" id="profileStatus" role="status"></p>
 </div>
 </div></div>
@@ -245,6 +260,61 @@ accountOpen.addEventListener('click', openAccount);
 document.getElementById('accountClose').addEventListener('click', closeAccount);
 accountModal.addEventListener('click', event => { if (event.target === accountModal) closeAccount(); });
 
+
+async function loadPublicAnnouncements() {
+  const wrap = document.getElementById('publicAnnouncements');
+  const list = document.getElementById('announcementList');
+  const { data, error } = await supabase.from('game_zone_announcements').select('id,message,created_at').order('created_at',{ascending:false}).limit(5);
+  if (error || !data?.length) { wrap.style.display = 'none'; return; }
+  list.replaceChildren();
+  data.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'announcement-item';
+    const message = document.createElement('div');
+    message.textContent = item.message;
+    const date = document.createElement('small');
+    date.textContent = new Date(item.created_at).toLocaleString('pt-BR');
+    card.append(message,date); list.append(card);
+  });
+  wrap.style.display = 'block';
+}
+async function loadAdminPanel() {
+  const panel = document.getElementById('adminPanel');
+  if (!activeUser || activeUser.app_metadata?.app_role !== 'admin') { panel.style.display='none'; return; }
+  panel.style.display='block';
+  const [users, records] = await Promise.all([
+    supabase.from('profiles').select('username').order('username').limit(250),
+    supabase.from('game_records').select('id',{count:'exact',head:true})
+  ]);
+  document.getElementById('adminUsersCount').textContent = users.error ? '—' : String(users.data.length);
+  document.getElementById('adminRecordsCount').textContent = records.error ? '—' : String(records.count ?? 0);
+  const list = document.getElementById('adminUsersList');
+  list.replaceChildren();
+  if (users.error) { list.textContent='Não foi possível carregar os jogadores.'; }
+  else if (!users.data.length) { list.textContent='Ainda não há jogadores cadastrados.'; }
+  else users.data.forEach(row => { const tag=document.createElement('span'); tag.className='admin-user'; tag.textContent='@'+row.username; list.append(tag); });
+}
+document.getElementById('publishAnnouncement').addEventListener('click', async () => {
+  const input=document.getElementById('adminAnnouncementInput');
+  const status=document.getElementById('adminAnnouncementStatus');
+  const message=input.value.trim();
+  if (!activeUser || activeUser.app_metadata?.app_role!=='admin') { status.textContent='Acesso não autorizado.'; return; }
+  if (!message || message.length>240) { status.textContent='Escreva um aviso de até 240 caracteres.'; return; }
+  status.textContent='Publicando...';
+  const {error}=await supabase.from('game_zone_announcements').insert({message,created_by:activeUser.id});
+  if(error){status.textContent='Não foi possível publicar. Tente novamente.';return;}
+  input.value=''; status.textContent='Aviso publicado para todos!';
+  await loadPublicAnnouncements();
+});
+document.getElementById('refreshAdminPanel').addEventListener('click', loadAdminPanel);
+document.getElementById('adminThemeButton').addEventListener('click', () => {
+  const root=document.documentElement;
+  const alternate=root.dataset.adminTheme!=='gold';
+  root.dataset.adminTheme=alternate?'gold':'';
+  root.style.setProperty('--accent',alternate?'#b88a27':'#7c5cff');
+  root.style.setProperty('--cyan',alternate?'#f0c85a':'#29d6c5');
+  document.getElementById('adminThemeButton').textContent=alternate?'Voltar às cores originais':'Alternar cor de destaque';
+});
 async function showUser(user) {
   activeUser = user;
   window.gameZoneUserId = user?.id || null;
@@ -252,6 +322,7 @@ async function showUser(user) {
     authForms.style.display = 'block';
     profileSetup.style.display = 'none';
     profilePanel.style.display = 'none';
+    document.getElementById('adminPanel').style.display='none';
     accountOpen.textContent = 'Entrar / Criar conta';
     return;
   }
@@ -298,9 +369,11 @@ async function showUser(user) {
   document.getElementById('profileUsername').textContent = '@' + profile.username;
   document.getElementById('profileEmail').textContent = user.email || '';
   accountOpen.textContent = '@' + profile.username;
-  document.getElementById('adminBadge').style.display = user.app_metadata?.app_role === 'admin' ? 'inline-block' : 'none';
+  const isAdmin = user.app_metadata?.app_role === 'admin';
+  document.getElementById('adminBadge').style.display = isAdmin ? 'inline-block' : 'none';
   profileStatus.textContent = 'Sua conta está conectada.';
   await refreshMyRecords();
+  await loadAdminPanel();
 }
 
 document.getElementById('accountSignup').addEventListener('click', async () => {
@@ -388,6 +461,7 @@ supabase.auth.onAuthStateChange((_event, session) => {
 });
 const { data: { session } } = await supabase.auth.getSession();
 await showUser(session?.user ?? null);
+await loadPublicAnnouncements();
 </script>
 <script>
 const languageOptions=[
