@@ -781,6 +781,7 @@ const spanishTranslations={"Gestão de administradores":"Gestión de administrad
 };
 const originalText=new WeakMap();
 function applyLanguage(lang){
+ currentLanguage=lang;
  const dict=lang==='en'?translations:{};
  document.documentElement.lang=lang==='en'?'en':'pt-BR';
  document.body.classList.toggle('english-version',lang==='en');
