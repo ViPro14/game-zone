@@ -19,7 +19,7 @@ h2{font-size:22px;margin:28px 0 15px}.filters{display:flex;gap:9px;flex-wrap:wra
 .modal{display:none;position:fixed;inset:0;background:#080a13eF;z-index:10;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.box{width:min(600px,100%);background:var(--panel);border:1px solid #ffffff20;border-radius:20px;padding:22px;position:relative}.close{position:absolute;right:15px;top:12px;border:0;background:#ffffff18;color:white;border-radius:9px;padding:7px 11px;cursor:pointer}.box h2{margin:0 40px 18px 0}.playarea{min-height:220px;background:var(--panel2);border-radius:14px;padding:18px;display:grid;place-items:center;text-align:center}.action{background:var(--accent);border:0;color:white;padding:11px 16px;border-radius:11px;font-weight:700;cursor:pointer;margin:5px}.action:hover{filter:brightness(1.15)}.target{font-size:48px;cursor:pointer} .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%;max-width:560px}.memory{font-size:42px;height:100px;background:#394365;border:0;border-radius:10px;cursor:pointer;color:white}.score{color:var(--cyan);font-weight:800;margin-top:12px}.game-frame{width:100%;height:min(72vh,650px);border:0;border-radius:12px;background:#080a13}.frame-help{font-size:13px;color:var(--muted);margin:10px 0}.rating{float:right;color:#f0d78a;font-size:12px;margin-top:9px}
 
 .thumb{height:auto;aspect-ratio:16/9;overflow:hidden;background:#202744;display:block}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block;background:#202744}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block;background:#202744}
 .section-note{color:var(--muted);margin-top:-8px;margin-bottom:16px}
 .game{cursor:pointer}
 .game:focus-within{outline:2px solid var(--cyan)}
@@ -113,7 +113,13 @@ function svgCover(label,seed=0){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl('+hue+',78%,42%)"/><stop offset="1" stop-color="hsl('+(hue+65)+',70%,18%)"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="540" cy="55" r="130" fill="#fff" opacity=".07"/><circle cx="75" cy="315" r="160" fill="#fff" opacity=".06"/>'+(art[label]||fallback)+'<text x="320" y="315" font-size="27" text-anchor="middle" font-family="Arial" font-weight="800" fill="#fff">'+safe.slice(0,30)+'</text></svg>';
  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
 }
-const officialThumbs={};
+const officialThumbs={
+ "Moto X3M":"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D600%2Cheight%3D600%2Cfit%3Dcover%2Cf%3Dauto/2c6d5a46cdbceada277c870ce1c389ee/moto-x3m-logo.jpg",
+ "Drift Boss":"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D600%2Cheight%3D600%2Cfit%3Dcover%2Cf%3Dauto/baf55f009fd63dd63c760a5dcfe79615/drift-boss-logo.png",
+ "Drive Mad":"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D600%2Cheight%3D600%2Cfit%3Dcover%2Cf%3Dauto/f77bf573a4c89034a3f7d0b6e6f3ef68/drive-mad-logo.png",
+ "Stickman Hook":"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D600%2Cheight%3D600%2Cfit%3Dcover%2Cf%3Dauto/fdc69999386ff8b61b0f1f980bf62aa0/stickman-hook-logo.png",
+ "Subway Surfers":"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D600%2Cheight%3D600%2Cfit%3Dcover%2Cf%3Dauto/51546e43d8d4e544f5a4fa0341d958d3/subway-surfers-logo.png"
+};
 function addGameCard(g,container,idx,external=false){
  const card=document.createElement('article');card.className='game';card.dataset.name=g.name;card.dataset.cat=g.cat;card.dataset.game=external?'external':'builtin';if(!external)card.dataset.id=g.id;else card.dataset.url=g.url;
  const thumb=document.createElement('div');thumb.className='thumb';const img=document.createElement('img');img.src=g.image||officialThumbs[g.name]||svgCover(g.name,idx);img.alt='Imagem oficial de '+g.name;img.loading='lazy';img.decoding='async';img.onerror=()=>{img.onerror=null;img.src=svgCover(g.name,idx)};thumb.appendChild(img);
@@ -634,7 +640,7 @@ const translations={
 "Todos":"All",
 "Fechar ✕":"Close ✕",
 "Tela cheia ⛶":"Fullscreen ⛶",
-"↻ Reiniciar jogo":"↻ Restart game",
+"↻ Reiniciar jogo":"↻ Restart game","⭐ Avaliar":"⭐ Rate","Avaliar:":"Rate:",
 "⭐ Avalie este jogo":"⭐ Rate this game",
 "As avaliações deste jogo são públicas.":"Ratings for this game are public.",
 "Enviar avaliação pública":"Submit public rating",
