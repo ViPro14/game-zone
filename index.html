@@ -113,6 +113,7 @@ function svgCover(label,seed=0){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl('+hue+',78%,42%)"/><stop offset="1" stop-color="hsl('+(hue+65)+',70%,18%)"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="540" cy="55" r="130" fill="#fff" opacity=".07"/><circle cx="75" cy="315" r="160" fill="#fff" opacity=".06"/>'+(art[label]||fallback)+'<text x="320" y="315" font-size="27" text-anchor="middle" font-family="Arial" font-weight="800" fill="#fff">'+safe.slice(0,30)+'</text></svg>';
  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
 }
+function isOfficialGameImage(url){try{const host=new URL(url).hostname;return host==='img.poki-cdn.com'||host==='imgs.crazygames.com'}catch(e){return false}}
 const officialThumbs={
  "Moto X3M":"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D600%2Cheight%3D600%2Cfit%3Dcover%2Cf%3Dauto/2c6d5a46cdbceada277c870ce1c389ee/moto-x3m-logo.jpg",
  "Drift Boss":"https://img.poki-cdn.com/cdn-cgi/image/q%3D78%2Cscq%3D50%2Cwidth%3D600%2Cheight%3D600%2Cfit%3Dcover%2Cf%3Dauto/baf55f009fd63dd63c760a5dcfe79615/drift-boss-logo.png",
@@ -122,7 +123,7 @@ const officialThumbs={
 };
 function addGameCard(g,container,idx,external=false){
  const card=document.createElement('article');card.className='game';card.dataset.name=g.name;card.dataset.cat=g.cat;card.dataset.game=external?'external':'builtin';if(!external)card.dataset.id=g.id;else card.dataset.url=g.url;
- const thumb=document.createElement('div');thumb.className='thumb';const img=document.createElement('img');img.src=g.image||officialThumbs[g.name]||svgCover(g.name,idx);img.alt='Imagem oficial de '+g.name;img.loading='lazy';img.decoding='async';img.onerror=()=>{img.onerror=null;img.src=svgCover(g.name,idx)};thumb.appendChild(img);
+ const thumb=document.createElement('div');thumb.className='thumb';const img=document.createElement('img');img.src=officialThumbs[g.name]||(isOfficialGameImage(g.image)?g.image:svgCover(g.name,idx));img.alt='Imagem oficial de '+g.name;img.loading='lazy';img.decoding='async';img.onerror=()=>{img.onerror=null;img.src=svgCover(g.name,idx)};thumb.appendChild(img);
  const info=document.createElement('div');info.className='info';if(external){const rate=document.createElement('button');rate.type='button';rate.className='action account-secondary';rate.textContent='⭐ Avaliar';rate.style.cssText='font-size:12px;padding:6px 9px;margin-top:8px';rate.addEventListener('click',event=>{event.stopPropagation();openExternalRating(g.name)});info.append(rate)}const strong=document.createElement('strong');strong.textContent=g.name;strong.dataset.original=g.name;const small=document.createElement('small');small.textContent=g.desc||'Jogue agora no GAME ZONE.';small.dataset.original=small.textContent;const tag=document.createElement('span');tag.className='tag';tag.textContent=(external?'Site externo':'GAME ZONE')+' · '+g.cat;const rating=document.createElement('span');rating.className='rating';rating.textContent='★ N/A';info.append(strong,small,tag,rating);card.append(thumb,info);container.appendChild(card);
 }
 ownGames.forEach((g,i)=>addGameCard(g,document.getElementById('games'),i));
