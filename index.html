@@ -219,7 +219,7 @@ async function refreshMyRecords(){const el=document.getElementById('myRecords');
 <div class="account-profile"><strong id="profileUsername"></strong><p id="profileEmail" style="color:var(--muted);margin-bottom:0"></p></div>
 <div id="adminBadge" class="admin-label" style="display:none">👑 ADMINISTRADOR</div>
 <section id="adminPanel" class="admin-panel" style="display:none">
-  <div class="admin-heading"><div><small>ÁREA RESTRITA</small><h3>👑 Central do Administrador</h3></div><span class="admin-chip">ViPro14</span></div>
+  <div class="admin-heading"><div><small>ÁREA RESTRITA</small><h3>👑 Admin Zone</h3></div><span class="admin-chip">ViPro14</span></div>
   <div class="admin-stats">
     <div class="admin-stat"><strong id="adminUsersCount">—</strong><span>Jogadores cadastrados</span></div>
     <div class="admin-stat"><strong id="adminRecordsCount">—</strong><span>Recordes salvos</span></div>
@@ -289,7 +289,7 @@ async function loadPublicAnnouncements() {
 }
 async function loadAdminPanel() {
   const panel = document.getElementById('adminPanel');
-  if (!activeUser || (activeUser.app_metadata?.app_role !== 'admin' && activeUser.user_metadata?.username?.toLowerCase() !== 'vipro14')) { panel.style.display='none'; return; }
+  if (!activeUser || activeUser.app_metadata?.app_role !== 'admin') { panel.style.display='none'; return; }
   panel.style.display='block';
   const [users, records] = await Promise.all([
     supabase.from('profiles').select('username',{count:'exact'}).order('username').limit(250),
@@ -308,7 +308,7 @@ document.getElementById('publishAnnouncement').addEventListener('click', async (
   const input=document.getElementById('adminAnnouncementInput');
   const status=document.getElementById('adminAnnouncementStatus');
   const message=input.value.trim();
-  if (!activeUser || (activeUser.app_metadata?.app_role!=='admin' && activeUser.user_metadata?.username?.toLowerCase() !== 'vipro14')) { status.textContent='Acesso não autorizado.'; return; }
+  if (!activeUser || activeUser.app_metadata?.app_role !== 'admin') { status.textContent='Acesso não autorizado. Atualize a sessão de administrador.'; return; }
   if (!message || message.length>240) { status.textContent='Escreva um aviso de até 240 caracteres.'; return; }
   status.textContent='Publicando...';
   const {error}=await supabase.from('game_zone_announcements').insert({message,created_by:activeUser.id});
