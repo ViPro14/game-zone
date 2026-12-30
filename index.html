@@ -73,7 +73,7 @@ h2{font-size:22px;margin:28px 0 15px}.filters{display:flex;gap:9px;flex-wrap:wra
 .code-legend{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:12px auto;max-width:360px;font-size:12px;color:var(--muted)}.code-legend span{display:flex;align-items:center;gap:8px}.pin{width:13px;height:13px;border-radius:50%;display:inline-block}.pin.exact{background:#2ccf89}.pin.present{background:#f2c94c}.pin.absent{background:#58647d}.code-entry{letter-spacing:9px;font-size:23px;text-align:center}.code-history{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;width:100%;max-width:300px;margin:14px auto}.code-row{display:flex;justify-content:center;gap:8px}.code-digit{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;font-size:19px;font-weight:900;color:#0c1322}.code-digit.exact{background:#2ccf89}.code-digit.present{background:#f2c94c}.code-digit.absent{background:#58647d;color:white}.chess-wrap{width:100%;max-width:530px}.chess-turn{font-weight:900;color:var(--cyan)}.chess-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,480px);aspect-ratio:1;margin:10px auto;border:5px solid #151d35;border-radius:8px;overflow:hidden}.chess-square{border:0;display:grid;place-items:center;padding:0;font-family:serif;font-size:clamp(22px,5.5vw,42px);cursor:pointer}.chess-square.light{background:#e8dfca;color:#242b3c}.chess-square.dark{background:#7287a7;color:#172033}.chess-square.chosen{box-shadow:inset 0 0 0 4px #ffe16b}.chess-square.move-target{box-shadow:inset 0 0 0 5px #29d6c5}.chess-help{font-size:12px;color:var(--muted);line-height:1.5}@media(max-width:560px){.chess-square{font-size:clamp(20px,7vw,34px)}}</style>
 </head>
 <body>
-<header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"><div class="top-actions"><select id="languageSelect" aria-label="Escolher idioma"><option value="pt">Português</option></select><span id="translationStatus" aria-live="polite" style="font-size:11px;color:var(--muted)"></span><button id="accountOpen" type="button">Entrar / Criar conta</button></div></div></header>
+<header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"><div class="top-actions"><select id="languageSelect" aria-label="Escolher idioma"><option value="pt">Português</option></select><span id="translationStatus" aria-live="polite" style="font-size:11px;color:var(--muted)"></span><button id="adminQuickOpen" type="button" style="display:none" aria-label="Abrir painel do administrador">👑 Admin</button><button id="accountOpen" type="button">Entrar / Criar conta</button></div></div></header>
 <main>
 <section class="hero"><h1>Seu próximo jogo começa aqui.</h1><p>Escolha um jogo, divirta-se e descubra novos desafios!</p></section>
 <section id="publicAnnouncements" class="announcements" style="display:none" aria-live="polite"><h2>📢 Avisos do GAME ZONE</h2><div id="announcementList"></div></section>
@@ -185,7 +185,7 @@ async function refreshMyRecords(){const el=document.getElementById('myRecords');
 </script>
 
 <style>
-#accountOpen{border:1px solid #ffffff30;background:linear-gradient(120deg,#7657ff,#3c8ddc);color:white;padding:11px 17px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto}#languageSelect{max-width:175px;padding:9px 10px;border-radius:10px;background:var(--panel);color:white;border:1px solid #ffffff30}.goog-te-gadget{font-family:inherit!important;color:#ddd!important}.goog-te-gadget .goog-te-combo{max-width:155px;padding:9px;border-radius:9px;background:#1b2035;color:white;border:1px solid #ffffff30}.goog-te-banner-frame{display:none!important}body{top:0!important}.admin-label{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#5b3fa8;color:#eee2ff;font-size:12px;font-weight:800}.danger{background:#9f303f}.danger:hover{filter:brightness(1.15)}
+#adminQuickOpen{border:1px solid #e7bd55;background:linear-gradient(120deg,#7657ff,#b88a27);color:white;padding:11px 14px;border-radius:12px;font-weight:900;cursor:pointer;white-space:nowrap}#accountOpen{border:1px solid #ffffff30;background:linear-gradient(120deg,#7657ff,#3c8ddc);color:white;padding:11px 17px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto}#languageSelect{max-width:175px;padding:9px 10px;border-radius:10px;background:var(--panel);color:white;border:1px solid #ffffff30}.goog-te-gadget{font-family:inherit!important;color:#ddd!important}.goog-te-gadget .goog-te-combo{max-width:155px;padding:9px;border-radius:9px;background:#1b2035;color:white;border:1px solid #ffffff30}.goog-te-banner-frame{display:none!important}body{top:0!important}.admin-label{display:inline-block;margin-top:8px;padding:5px 9px;border-radius:20px;background:#5b3fa8;color:#eee2ff;font-size:12px;font-weight:800}.danger{background:#9f303f}.danger:hover{filter:brightness(1.15)}
 .account-box{max-width:460px}.account-field{width:100%;display:block;margin:9px 0 14px;padding:12px 13px;border-radius:10px;border:1px solid #ffffff25;background:#111629;color:white;font-size:15px;outline:none}.account-field:focus{border-color:var(--cyan)}.account-label{display:block;color:var(--muted);font-size:13px;margin-top:10px}.account-status{min-height:22px;color:var(--cyan);font-size:14px;margin-top:12px;line-height:1.4}.account-secondary{background:#ffffff18}.account-profile{background:var(--panel2);padding:16px;border-radius:13px;margin:12px 0}.account-profile strong{font-size:20px}
 .announcements{margin:18px 0 24px;padding:18px;border:1px solid #29d6c566;border-radius:16px;background:#1b2035}.announcements h2{margin:0 0 12px}.announcement-item{padding:12px 14px;margin:8px 0;background:#ffffff0b;border-left:3px solid var(--cyan);border-radius:8px}.announcement-item small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
 .admin-panel{margin:16px 0;padding:17px;border:1px solid #e7bd5577;border-radius:16px;background:linear-gradient(145deg,#30284b,#1b2035);text-align:left}.admin-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.admin-heading small{color:#f3d58c;letter-spacing:2px;font-weight:900;font-size:10px}.admin-heading h3{margin:4px 0 14px;font-size:20px}.admin-chip{background:#e7bd5522;color:#ffe5a3;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:900}.admin-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-stat{background:#ffffff0c;padding:13px;border-radius:11px}.admin-stat strong{display:block;color:var(--cyan);font-size:25px}.admin-stat span,.admin-hint{font-size:12px;color:var(--muted)}.admin-section{border-top:1px solid #ffffff1c;margin-top:16px;padding-top:13px}.admin-section h4{margin:0 0 8px;font-size:15px}.admin-list{display:flex;flex-wrap:wrap;gap:7px;max-height:160px;overflow:auto}.admin-user{padding:6px 9px;border-radius:20px;background:#ffffff12;font-size:12px}.admin-panel .account-field{max-width:none}.admin-panel .action{margin-left:0}@media(max-width:480px){.admin-heading{align-items:flex-start}.admin-chip{font-size:10px}.admin-stat strong{font-size:21px}}
@@ -255,6 +255,10 @@ function showStatus(message, isError = false) {
   accountStatus.style.color = isError ? '#ff9b9b' : 'var(--cyan)';
 }
 function openAccount() { accountModal.classList.add('show'); }
+document.getElementById('adminQuickOpen').addEventListener('click', () => {
+  openAccount();
+  setTimeout(() => document.getElementById('adminPanel').scrollIntoView({behavior:'smooth',block:'start'}), 80);
+});
 function closeAccount() { accountModal.classList.remove('show'); }
 accountOpen.addEventListener('click', openAccount);
 document.getElementById('accountClose').addEventListener('click', closeAccount);
@@ -323,6 +327,7 @@ async function showUser(user) {
     profileSetup.style.display = 'none';
     profilePanel.style.display = 'none';
     document.getElementById('adminPanel').style.display='none';
+    document.getElementById('adminQuickOpen').style.display='none';
     accountOpen.textContent = 'Entrar / Criar conta';
     return;
   }
@@ -371,6 +376,7 @@ async function showUser(user) {
   accountOpen.textContent = '@' + profile.username;
   const isAdmin = user.app_metadata?.app_role === 'admin';
   document.getElementById('adminBadge').style.display = isAdmin ? 'inline-block' : 'none';
+  document.getElementById('adminQuickOpen').style.display = isAdmin ? 'inline-block' : 'none';
   profileStatus.textContent = 'Sua conta está conectada.';
   await refreshMyRecords();
   await loadAdminPanel();
