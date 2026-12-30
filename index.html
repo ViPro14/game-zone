@@ -283,10 +283,10 @@ async function loadAdminPanel() {
   if (!activeUser || activeUser.app_metadata?.app_role !== 'admin') { panel.style.display='none'; return; }
   panel.style.display='block';
   const [users, records] = await Promise.all([
-    supabase.from('profiles').select('username').order('username').limit(250),
-    supabase.from('game_records').select('id',{count:'exact',head:true})
+    supabase.from('profiles').select('username',{count:'exact'}).order('username').limit(250),
+    supabase.from('game_records').select('*',{count:'exact',head:true})
   ]);
-  document.getElementById('adminUsersCount').textContent = users.error ? '—' : String(users.data.length);
+  document.getElementById('adminUsersCount').textContent = users.error ? '—' : String(users.count ?? users.data.length);
   document.getElementById('adminRecordsCount').textContent = records.error ? '—' : String(records.count ?? 0);
   const list = document.getElementById('adminUsersList');
   list.replaceChildren();
