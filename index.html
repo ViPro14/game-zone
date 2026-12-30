@@ -70,7 +70,9 @@ h2{font-size:22px;margin:28px 0 15px}.filters{display:flex;gap:9px;flex-wrap:wra
 .react-btn{width:100%;max-width:340px;height:120px;border:0;border-radius:14px;background:#7b3445;color:white;font-size:20px;font-weight:900;cursor:pointer}
 .react-btn.ready{background:#159d70}
 @media(max-width:600px){.cards.memory-board{gap:5px}.memory{padding:2px}.card-back{font-size:20px}.box{padding:14px}.hanoi{gap:3px}}
-.code-legend{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:12px auto;max-width:360px;font-size:12px;color:var(--muted)}.code-legend span{display:flex;align-items:center;gap:8px}.pin{width:13px;height:13px;border-radius:50%;display:inline-block}.pin.exact{background:#2ccf89}.pin.present{background:#f2c94c}.pin.absent{background:#58647d}.code-entry{letter-spacing:9px;font-size:23px;text-align:center}.code-history{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;width:100%;max-width:300px;margin:14px auto}.code-row{display:flex;justify-content:center;gap:8px}.code-digit{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;font-size:19px;font-weight:900;color:#0c1322}.code-digit.exact{background:#2ccf89}.code-digit.present{background:#f2c94c}.code-digit.absent{background:#58647d;color:white}.chess-wrap{width:100%;max-width:530px}.chess-turn{font-weight:900;color:var(--cyan)}.chess-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,480px);aspect-ratio:1;margin:10px auto;border:5px solid #151d35;border-radius:8px;overflow:hidden}.chess-square{border:0;display:grid;place-items:center;padding:0;font-family:serif;font-size:clamp(22px,5.5vw,42px);cursor:pointer}.chess-square.light{background:#e8dfca;color:#242b3c}.chess-square.dark{background:#7287a7;color:#172033}.chess-square.chosen{box-shadow:inset 0 0 0 4px #ffe16b}.chess-square.move-target{box-shadow:inset 0 0 0 5px #29d6c5}.chess-help{font-size:12px;color:var(--muted);line-height:1.5}@media(max-width:560px){.chess-square{font-size:clamp(20px,7vw,34px)}}</style>
+.code-legend{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:12px auto;max-width:360px;font-size:12px;color:var(--muted)}.code-legend span{display:flex;align-items:center;gap:8px}.pin{width:13px;height:13px;border-radius:50%;display:inline-block}.pin.exact{background:#2ccf89}.pin.present{background:#f2c94c}.pin.absent{background:#58647d}.code-entry{letter-spacing:9px;font-size:23px;text-align:center}.code-history{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;width:100%;max-width:300px;margin:14px auto}.code-row{display:flex;justify-content:center;gap:8px}.code-digit{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;font-size:19px;font-weight:900;color:#0c1322}.code-digit.exact{background:#2ccf89}.code-digit.present{background:#f2c94c}.code-digit.absent{background:#58647d;color:white}.chess-wrap{width:100%;max-width:530px}.chess-turn{font-weight:900;color:var(--cyan)}.chess-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,480px);aspect-ratio:1;margin:10px auto;border:5px solid #151d35;border-radius:8px;overflow:hidden}.chess-square{border:0;display:grid;place-items:center;padding:0;font-family:serif;font-size:clamp(22px,5.5vw,42px);cursor:pointer}.chess-square.light{background:#e8dfca;color:#242b3c}.chess-square.dark{background:#7287a7;color:#172033}.chess-square.chosen{box-shadow:inset 0 0 0 4px #ffe16b}.chess-square.move-target{box-shadow:inset 0 0 0 5px #29d6c5}.chess-help{font-size:12px;color:var(--muted);line-height:1.5}@media(max-width:560px){.chess-square{font-size:clamp(20px,7vw,34px)}}
+.admin-history{display:grid;gap:9px}.admin-history-item,.admin-log-row,.admin-popular-row{background:#ffffff0b;border:1px solid #ffffff15;border-radius:11px;padding:11px}.admin-history-item p{margin:0 0 7px;white-space:pre-wrap;overflow-wrap:anywhere}.admin-history-item small,.admin-log-row small{display:block;color:var(--muted);font-size:11px}.admin-history-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.admin-history-actions .action{font-size:12px;padding:7px 10px}.admin-popular-row{display:flex;justify-content:space-between;gap:10px;align-items:center}.admin-popular-row strong{color:var(--cyan);white-space:nowrap}.admin-log-row{display:grid;gap:3px}.admin-log-row span{font-size:13px;color:var(--muted)}
+</style>
 </head>
 <body>
 <header><div class="top"><div class="logo">GAME <span>ZONE</span></div><input id="search" class="search" placeholder="🔎  Procurar jogos..." aria-label="Procurar jogos"><div class="top-actions"><select id="languageSelect" aria-label="Escolher idioma"><option value="pt">Português</option></select><span id="translationStatus" aria-live="polite" style="font-size:11px;color:var(--muted)"></span><button id="adminQuickOpen" type="button" style="display:none" aria-label="Abrir painel do administrador">👑 Admin</button><button id="accountOpen" type="button">Entrar / Criar conta</button></div></div></header>
@@ -224,6 +226,9 @@ async function refreshMyRecords(){const el=document.getElementById('myRecords');
   </div>
   <div class="admin-section"><h4>👥 Jogadores do GAME ZONE</h4><p class="admin-hint">Lista de nomes de usuário. E-mails e senhas não são exibidos.</p><div id="adminUsersList" class="admin-list">Carregando...</div></div>
   <div class="admin-section"><h4>📢 Publicar aviso para todos</h4><textarea id="adminAnnouncementInput" class="account-field" maxlength="240" rows="3" placeholder="Escreva um aviso (máximo de 240 caracteres)"></textarea><button class="action" id="publishAnnouncement" type="button">Publicar aviso</button><p id="adminAnnouncementStatus" class="account-status" role="status"></p></div>
+  <div class="admin-section"><h4>🗂️ Histórico de avisos</h4><p class="admin-hint">Edite, fixe ou exclua avisos publicados.</p><div id="adminAnnouncementHistory" class="admin-history">Carregando avisos...</div></div>
+  <div class="admin-section"><h4>🏆 Jogos mais populares</h4><p class="admin-hint">Ranking baseado na quantidade de recordes salvos por jogo.</p><div id="adminPopularGames" class="admin-history">Carregando estatísticas...</div></div>
+  <div class="admin-section"><h4>🧾 Histórico de ações administrativas</h4><div id="adminActionHistory" class="admin-history">Carregando histórico...</div></div>
   <div class="admin-section"><h4>🎨 Aparência</h4><p class="admin-hint">Altere o destaque visual neste navegador.</p><button class="action account-secondary" id="adminThemeButton" type="button">Alternar cor de destaque</button></div>
   <button class="action account-secondary" id="refreshAdminPanel" type="button">↻ Atualizar estatísticas</button>
 </section>
@@ -268,14 +273,14 @@ accountModal.addEventListener('click', event => { if (event.target === accountMo
 async function loadPublicAnnouncements() {
   const wrap = document.getElementById('publicAnnouncements');
   const list = document.getElementById('announcementList');
-  const { data, error } = await supabase.from('game_zone_announcements').select('id,message,created_at').order('created_at',{ascending:false}).limit(5);
+  const { data, error } = await supabase.from('game_zone_announcements').select('id,message,created_at,is_pinned').order('is_pinned',{ascending:false}).order('created_at',{ascending:false}).limit(5);
   if (error || !data?.length) { wrap.style.display = 'none'; return; }
   list.replaceChildren();
   data.forEach(item => {
     const card = document.createElement('div');
     card.className = 'announcement-item';
     const message = document.createElement('div');
-    message.textContent = item.message;
+    message.textContent = (item.is_pinned ? '📌 ' : '') + item.message;
     const date = document.createElement('small');
     date.textContent = new Date(item.created_at).toLocaleString('pt-BR');
     card.append(message,date); list.append(card);
@@ -297,6 +302,7 @@ async function loadAdminPanel() {
   if (users.error) { list.textContent='Não foi possível carregar os jogadores.'; }
   else if (!users.data.length) { list.textContent='Ainda não há jogadores cadastrados.'; }
   else users.data.forEach(row => { const tag=document.createElement('span'); tag.className='admin-user'; tag.textContent='@'+row.username; list.append(tag); });
+  await Promise.all([loadAdminAnnouncements(),loadPopularGames(),loadAdminLogs()]);
 }
 document.getElementById('publishAnnouncement').addEventListener('click', async () => {
   const input=document.getElementById('adminAnnouncementInput');
@@ -308,8 +314,68 @@ document.getElementById('publishAnnouncement').addEventListener('click', async (
   const {error}=await supabase.from('game_zone_announcements').insert({message,created_by:activeUser.id});
   if(error){status.textContent='Não foi possível publicar. Tente novamente.';return;}
   input.value=''; status.textContent='Aviso publicado para todos!';
-  await loadPublicAnnouncements();
+  await writeAdminLog('Publicação de aviso','Novo aviso publicado');
+  await loadPublicAnnouncements(); await loadAdminAnnouncements(); await loadAdminLogs();
 });
+
+async function writeAdminLog(action,details) {
+  if (!activeUser || activeUser.app_metadata?.app_role !== 'admin') return;
+  await supabase.from('game_zone_admin_logs').insert({admin_id:activeUser.id,action,details});
+}
+async function loadAdminAnnouncements() {
+  const host=document.getElementById('adminAnnouncementHistory'); if(!host)return;
+  const {data,error}=await supabase.from('game_zone_announcements').select('id,message,created_at,is_pinned').order('created_at',{ascending:false}).limit(30);
+  host.replaceChildren();
+  if(error){host.textContent='Não foi possível carregar o histórico.';return;}
+  if(!data?.length){host.textContent='Nenhum aviso publicado.';return;}
+  data.forEach(item=>{
+    const card=document.createElement('div');card.className='admin-history-item';
+    const msg=document.createElement('p');msg.textContent=(item.is_pinned?'📌 ':'')+item.message;
+    const date=document.createElement('small');date.textContent=new Date(item.created_at).toLocaleString('pt-BR');
+    const actions=document.createElement('div');actions.className='admin-history-actions';
+    const edit=document.createElement('button');edit.className='action account-secondary';edit.textContent='Editar';
+    edit.addEventListener('click',async()=>{
+      const value=window.prompt('Edite o aviso (até 240 caracteres):',item.message);
+      if(value===null)return;const message=value.trim();if(!message||message.length>240){window.alert('O aviso precisa ter de 1 a 240 caracteres.');return;}
+      const {error}=await supabase.from('game_zone_announcements').update({message,updated_at:new Date().toISOString()}).eq('id',item.id);
+      if(error){window.alert('Não foi possível editar. Confira se sua sessão de administrador está atualizada.');return;}
+      await writeAdminLog('Edição de aviso','Aviso #'+item.id);await loadAdminAnnouncements();await loadPublicAnnouncements();
+    });
+    const pin=document.createElement('button');pin.className='action account-secondary';pin.textContent=item.is_pinned?'Desafixar':'Fixar';
+    pin.addEventListener('click',async()=>{
+      const {error}=await supabase.from('game_zone_announcements').update({is_pinned:!item.is_pinned,updated_at:new Date().toISOString()}).eq('id',item.id);
+      if(error){window.alert('Não foi possível alterar o destaque. Atualize a sessão de administrador.');return;}
+      await writeAdminLog(item.is_pinned?'Aviso desafixado':'Aviso fixado','Aviso #'+item.id);await loadAdminAnnouncements();await loadPublicAnnouncements();
+    });
+    const del=document.createElement('button');del.className='action danger';del.textContent='Excluir';
+    del.addEventListener('click',async()=>{
+      if(!window.confirm('Excluir este aviso permanentemente?'))return;
+      const {error}=await supabase.from('game_zone_announcements').delete().eq('id',item.id);
+      if(error){window.alert('Não foi possível excluir. Atualize a sessão de administrador.');return;}
+      await writeAdminLog('Exclusão de aviso','Aviso #'+item.id);await loadAdminAnnouncements();await loadPublicAnnouncements();
+    });
+    actions.append(edit,pin,del);card.append(msg,date,actions);host.append(card);
+  });
+}
+async function loadPopularGames() {
+  const host=document.getElementById('adminPopularGames');if(!host)return;
+  const {data,error}=await supabase.from('game_records').select('game_slug');
+  host.replaceChildren();
+  if(error){host.textContent='Não foi possível carregar as estatísticas.';return;}
+  const counts={};(data||[]).forEach(row=>{const key=row.game_slug||'Jogo desconhecido';counts[key]=(counts[key]||0)+1;});
+  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  if(!top.length){host.textContent='Ainda não há recordes salvos.';return;}
+  top.forEach(([slug,count],i)=>{const line=document.createElement('div');line.className='admin-popular-row';const name=document.createElement('span');name.textContent=(i+1)+'. '+slug;const total=document.createElement('strong');total.textContent=count+' recorde(s)';line.append(name,total);host.append(line);});
+}
+async function loadAdminLogs() {
+  const host=document.getElementById('adminActionHistory');if(!host)return;
+  const {data,error}=await supabase.from('game_zone_admin_logs').select('action,details,created_at').order('created_at',{ascending:false}).limit(15);
+  host.replaceChildren();
+  if(error){host.textContent='Histórico indisponível. Confirme sua sessão de administrador.';return;}
+  if(!data?.length){host.textContent='Nenhuma ação administrativa registrada ainda.';return;}
+  data.forEach(item=>{const line=document.createElement('div');line.className='admin-log-row';const label=document.createElement('strong');label.textContent=item.action;const detail=document.createElement('span');detail.textContent=item.details;const date=document.createElement('small');date.textContent=new Date(item.created_at).toLocaleString('pt-BR');line.append(label,detail,date);host.append(line);});
+}
+
 document.getElementById('refreshAdminPanel').addEventListener('click', loadAdminPanel);
 document.getElementById('adminThemeButton').addEventListener('click', () => {
   const root=document.documentElement;
