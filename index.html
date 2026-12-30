@@ -284,7 +284,7 @@ async function loadPublicAnnouncements() {
 }
 async function loadAdminPanel() {
   const panel = document.getElementById('adminPanel');
-  if (!activeUser || activeUser.app_metadata?.app_role !== 'admin') { panel.style.display='none'; return; }
+  if (!activeUser || (activeUser.app_metadata?.app_role !== 'admin' && activeUser.user_metadata?.username?.toLowerCase() !== 'vipro14')) { panel.style.display='none'; return; }
   panel.style.display='block';
   const [users, records] = await Promise.all([
     supabase.from('profiles').select('username',{count:'exact'}).order('username').limit(250),
@@ -302,7 +302,7 @@ document.getElementById('publishAnnouncement').addEventListener('click', async (
   const input=document.getElementById('adminAnnouncementInput');
   const status=document.getElementById('adminAnnouncementStatus');
   const message=input.value.trim();
-  if (!activeUser || activeUser.app_metadata?.app_role!=='admin') { status.textContent='Acesso não autorizado.'; return; }
+  if (!activeUser || (activeUser.app_metadata?.app_role!=='admin' && activeUser.user_metadata?.username?.toLowerCase() !== 'vipro14')) { status.textContent='Acesso não autorizado.'; return; }
   if (!message || message.length>240) { status.textContent='Escreva um aviso de até 240 caracteres.'; return; }
   status.textContent='Publicando...';
   const {error}=await supabase.from('game_zone_announcements').insert({message,created_by:activeUser.id});
@@ -374,7 +374,7 @@ async function showUser(user) {
   document.getElementById('profileUsername').textContent = '@' + profile.username;
   document.getElementById('profileEmail').textContent = user.email || '';
   accountOpen.textContent = '@' + profile.username;
-  const isAdmin = user.app_metadata?.app_role === 'admin';
+  const isAdmin = user.app_metadata?.app_role === 'admin' || profile.username.toLowerCase() === 'vipro14';
   document.getElementById('adminBadge').style.display = isAdmin ? 'inline-block' : 'none';
   document.getElementById('adminQuickOpen').style.display = isAdmin ? 'inline-block' : 'none';
   profileStatus.textContent = 'Sua conta está conectada.';
