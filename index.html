@@ -204,7 +204,7 @@ const categoryNames=['Todos','Ação','Aventura','Arcade','Cartas','Clássicos',
 const categoryFilters=document.getElementById('categoryFilters');
 categoryNames.slice(1).forEach(cat=>{const b=document.createElement('button');b.className='filter';b.dataset.cat=cat;b.textContent=cat;categoryFilters.appendChild(b)});
 
-document.querySelectorAll('.game .info').forEach(info=>{if(!info.querySelector('.rating')){const r=document.createElement('span');r.className='rating';r.textContent='★ N/A';info.appendChild(r)}});
+document.querySelectorAll('.game .info').forEach(info=>{if(!info.querySelector('.rating')){const r=document.createElement('span');r.className='rating';r.textContent='☆ Sem avaliações';info.appendChild(r)}});
 const games=[...document.querySelectorAll('#games .game')],externalCards=[...document.querySelectorAll('#externalGames .game')],search=document.getElementById('search'),empty=document.getElementById('empty');let category='Todos';
 function filter(){let q=search.value.toLowerCase().trim().normalize('NFD').replace(/\p{M}/gu,'');const terms=q.split(/\\s+/).filter(Boolean);let shown=0;const matches=g=>{const hay=(g.dataset.name+' '+g.dataset.cat+' '+(g.querySelector('.info small')?.textContent||'')).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');return terms.every(term=>hay.includes(term))&&(category==='Todos'||g.dataset.cat===category)};games.forEach(g=>{const ok=matches(g);g.style.display=ok?'':'none';if(ok)shown++});externalCards.forEach(g=>{g.style.display=matches(g)?'':'none'});empty.style.display=(shown||externalCards.some(g=>g.style.display!=='none'))?'none':'block'}
 search.addEventListener('input',filter);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;filter()}));
@@ -513,7 +513,7 @@ async function loadAdminSettings(){
  applyPublicSettings(data);
 }
 async function saveAdminSettings(){
- if(!activeUser||activeUser.app_metadata?.app_role!=='admin')return;
+ if(!activeUser||!['admin','super_admin'].includes(activeUser.app_metadata?.app_role))return;
  const settings={id:1,maintenance_mode:document.getElementById('adminMaintenanceMode').checked,homepage_message:document.getElementById('adminHomeMessage').value.trim()||'Escolha um jogo, divirta-se e descubra novos desafios!',hidden_games:normalizeGameList(document.getElementById('adminHiddenGames').value),featured_games:normalizeGameList(document.getElementById('adminFeaturedGames').value),updated_at:new Date().toISOString(),updated_by:activeUser.id};
  const status=document.getElementById('adminSettingsStatus');status.textContent='Salvando...';
  const {error}=await supabase.from('game_zone_settings').upsert(settings,{onConflict:'id'});
